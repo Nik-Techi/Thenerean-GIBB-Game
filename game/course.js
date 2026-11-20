@@ -10,11 +10,11 @@
  * - Character gallery: two extra entries, a dossier per character and a defeat counter
  */
 
-const CLIMB_TIER = { 5: 0, 13: 1, 17: 2, 23: 3, 27: 4 };
+const CLIMB_TIER = { 5: 0, 13: 1, 17: 2, 23: 3, 27: 4, 35: 3 };
 
 const CHARACTER_DOSSIERS = {
     thenerean: [
-        ['📍 REVIER', 'Überall zwischen GIBB Bern, Kloten, Sri Lanka und dem Orbit.'],
+        ['📍 REVIER', 'Überall zwischen GIBB Bern, Kloten, Sri Lanka, dem Orbit, Berner Herbst & Skilager.'],
         ['⚔️ TAKTIK', 'Dash [SHIFT] durch Projektile lädt Energie. Perfekt-Block [R] betäubt den Boss — direkt danach Mega [Q] für die Kombo.'],
         ['💡 TRIVIA', 'Doppelsprung und Dash hat er sich im Nachsitzen selbst beigebracht.']
     ],
@@ -24,9 +24,14 @@ const CHARACTER_DOSSIERS = {
         ['💡 TRIVIA', 'Der Beamer-Schalter im Klassenzimmer bringt sie kurz aus dem Konzept.']
     ],
     adam: [
-        ['📍 REVIER', 'GIBB Turnhalle, Mensa und das EFZ-Finale.'],
+        ['📍 REVIER', 'GIBB Turnhalle, Mensa, EFZ-Finale und das Alpen-Skilager.'],
         ['⚔️ TAKTIK', 'Hohe Frisbees ducken, Basketbälle überspringen. Beim Pfiff Abstand halten, sonst bist du betäubt.'],
         ['💡 TRIVIA', 'Die 20-Frisbee-Salve [F] ist von seinem Lieblingsspruch abgeschaut.']
+    ],
+    mario: [
+        ['📍 REVIER', 'Der goldene Berner Herbst: GIBB-Vorplatz, Rosengarten und der Himmel über der Aare (Kapitel 4).'],
+        ['⚔️ TAKTIK', 'Seinen Mega-Bläser Windstoss mit [R] blocken, Laub-Zyklone überspringen. Wenn er mit 2 Laubbläsern fliegt, Plattformen nutzen und nach oben feuern!'],
+        ['💡 TRIVIA', 'Schwiizer Super-Technik: Schnallt sich im Flug-Modus einfach zwei Laubbläser wie ein Jetpack um.']
     ],
     tuktuk: [
         ['📍 REVIER', 'Der Serverraum am Ende von Kapitel 1.'],

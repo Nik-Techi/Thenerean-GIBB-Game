@@ -51,7 +51,17 @@ const BOSS_ATTACKS = {
     sahur_shockwave: { telegraph: 34, warn: "TUNG-TUNG SCHOCKWELLE! ⬆ SPRING!", clip: 'sahur_bat_smash' },
     drone_pizza:     { telegraph: 24, warn: "FEUER-PIZZA SALVE! 🔥", clip: 'tuktuk_taeschfresser_gpu', altClips: ['tuktuk_melone_sinn'] },
     drone_laser:     { telegraph: 32, warn: "ORBIT-LASER! ↕ AUSWEICHEN!", clip: 'tuktuk_melone_sinn', altClips: ['thenerean_cataclysmic_blast'] },
-    drone_swoop:     { telegraph: 38, warn: "DRONE-ANFLUG! 🛡️ BLOCK ODER AUSWEICHEN!", clip: 'tuktuk_taeschfresser_gpu' }
+    drone_swoop:     { telegraph: 38, warn: "DRONE-ANFLUG! 🛡️ BLOCK ODER AUSWEICHEN!", clip: 'tuktuk_taeschfresser_gpu' },
+
+    // Mario (Ground Leaf Blower & Flying Dual-Leaf-Blower)
+    leaf_vortex:     { telegraph: 22, warn: "LAUB-WIRBEL! 🍂", clip: 'mario_blaset_straight_away', altClips: ['mario_schau_mal_da'] },
+    blower_gust:     { telegraph: 38, warn: "MEGA-BLÄSER WINDSTOSS! 🛡️ BLOCKEN!", clip: 'mario_absolut_mega_blaeser', altClips: ['mario_lets_go_full_power'] },
+    pumpkin_volley:  { telegraph: 30, warn: "KÜRBIS-SALVE! 🎃", clip: 'mario_schwiizer_super_technik', altClips: ['mario_schau_mal_da'] },
+    leaf_cyclone:    { telegraph: 34, warn: "LAUB-ZYKLON! ⬆ SPRINGEN!", clip: 'mario_vollgas_buehni', altClips: ['mario_blaset_straight_away'] },
+    dual_vortex:     { telegraph: 24, warn: "DOPPEL-BLÄSER WIRBEL! 🌪️", clip: 'mario_flueg_id_luft', altClips: ['mario_lets_go_full_power'] },
+    dual_dive_gust:  { telegraph: 34, warn: "TURBO-BLÄSER STRAHL! ↕ AUSWEICHEN!", clip: 'mario_ultimate_power', altClips: ['mario_absolut_mega_blaeser'] },
+    fly_swoop:       { telegraph: 38, warn: "DUAL-BLÄSER STURZFLUG! 🛡️ BLOCK ODER DASH!", clip: 'mario_vollgas_buehni', altClips: ['mario_flueg_id_luft'] },
+    leaf_rain:       { telegraph: 40, warn: "HERBST-STURM VON OBEN! 💨 DASH!", clip: 'mario_schwiizer_super_technik', altClips: ['mario_lets_go_full_power'] }
 };
 
 // Attack lists per boss type. Duplicates act as weights.
@@ -66,7 +76,9 @@ const BOSS_PATTERNS = {
     tuktuk_dual_gpu: { p1: ['dual_cable', 'overclock_charge', 'fire'], p2: ['dual_cable', 'overclock_charge', 'fire', 'cable'], cooldown: [78, 110] },
     gibb_student:    { p1: ['energy_can', 'bag_high', 'laptop_arc'], p2: ['energy_can', 'bag_high', 'laptop_arc', 'desk_slide'], cooldown: [78, 110] },
     tung_sahur:      { p1: ['sahur_bat', 'sahur_shockwave', 'sahur_dash'], p2: ['sahur_bat', 'sahur_shockwave', 'sahur_dash', 'laptop_arc'], cooldown: [76, 108] },
-    drone_tuktuk:    { p1: ['drone_pizza', 'drone_laser', 'drone_swoop'], p2: ['drone_pizza', 'drone_laser', 'drone_swoop', 'dual_cable'], cooldown: [74, 106] }
+    drone_tuktuk:    { p1: ['drone_pizza', 'drone_laser', 'drone_swoop'], p2: ['drone_pizza', 'drone_laser', 'drone_swoop', 'dual_cable'], cooldown: [74, 106] },
+    mario:           { p1: ['leaf_vortex', 'pumpkin_volley', 'blower_gust'], p2: ['leaf_vortex', 'blower_gust', 'leaf_cyclone', 'pumpkin_volley'], cooldown: [74, 106] },
+    mario_fly:       { p1: ['dual_vortex', 'leaf_rain', 'dual_dive_gust'], p2: ['dual_vortex', 'dual_dive_gust', 'fly_swoop', 'leaf_rain'], cooldown: [72, 102] }
 };
 
 const BOSS_PHASE2_LINES = {
@@ -75,7 +87,9 @@ const BOSS_PHASE2_LINES = {
     tuktuk: { text: "TÄSCHFRESSER! ZWEI GRAFIKKARTE AM LIMIT!", clip: 'tuktuk_taeschfresser_gpu', enrageClip: 'thenerean_verdammt_maschine' },
     gibb_student: { text: "Ich bin der Cringe King von TikTok! ⚡", clip: 'student_cringe_king', enrageClip: 'student_tiktok_fortnite' },
     tung_sahur: { text: "TUNG TUNG SAHUR!! JETZT GIBT'S SCHLÄGER-SMASH!", clip: 'sahur_bat_smash', enrageClip: 'sahur_baseball_swing' },
-    drone_tuktuk: { text: "DRONE MK-III OVERCLOCK!! MACHET D'MELONE JETZT SINN?!", clip: 'tuktuk_taeschfresser_gpu', enrageClip: 'tuktuk_melone_sinn' }
+    drone_tuktuk: { text: "DRONE MK-III OVERCLOCK!! MACHET D'MELONE JETZT SINN?!", clip: 'tuktuk_taeschfresser_gpu', enrageClip: 'tuktuk_melone_sinn' },
+    mario: { text: "JETZT VOLLGAS!! HÜT ZEIGE DIR D'ABSOLUTI CHRAFT VO MIM MEGA-BLÄSER!", clip: 'mario_absolut_mega_blaeser', enrageClip: 'mario_lets_go_full_power' },
+    mario_fly: { text: "MIT ZWEI BLÄSERN VOLLGAS!! D'WELT ISCH ÖISI BÜHNI!", clip: 'mario_vollgas_buehni', enrageClip: 'mario_flueg_id_luft' }
 };
 
 const BossAI = {
@@ -102,6 +116,8 @@ const BossAI = {
     },
 
     getBossFamily(b) {
+        if (b.type === 'mario_fly') return 'mario_fly';
+        if (b.type === 'mario') return 'mario';
         if (b.type === 'tung_sahur') return 'tung_sahur';
         if (b.type === 'drone_tuktuk') return 'drone_tuktuk';
         if (b.type === 'gibb_student') return 'gibb_student';
@@ -677,6 +693,167 @@ const BossAI = {
                 this.screenShake = 11;
                 break;
             }
+
+            // ---- MARIO (GROUND LEAF BLOWER & FLYING DUAL-LEAF-BLOWER) ----
+            case 'leaf_vortex': {
+                const fireVortex = (yOff = 0.42, spdBoost = 0) => {
+                    if (b.hp <= 0) return;
+                    b.attackAnimTimer = 18;
+                    const aimY = ((this.player.y + this.player.h * 0.45) - (b.y + b.h * yOff)) * 0.014;
+                    this.projectiles.push({
+                        x: originX, y: b.y + b.h * yOff,
+                        vx: (9.8 + spdBoost) * pSpd * dir, vy: Math.max(-3.5, Math.min(3.5, aimY)),
+                        w: 48, h: 48,
+                        isPlayer: false, type: 'leaf_vortex', damage: sDmg(10),
+                        rotation: 0, trailColor: '#f39c12'
+                    });
+                    if (window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(1.0);
+                    else window.soundManager.playThrow();
+                    this.spawnBurst(originX, b.y + b.h * yOff, 10, '#f39c12', 5.5, 16);
+                };
+                fireVortex(0.42, 0);
+                if (p2) b.ai.pending.push({ delay: 18, fire: () => fireVortex(0.52, 0.8) });
+                break;
+            }
+
+            case 'blower_gust': {
+                // Full-height golden leaf-blower wind blast that pushes Thenerean back: block [R] or dash!
+                this.projectiles.push({
+                    x: originX, y: gy - 178,
+                    vx: (p2 ? 11.2 : 9.8) * pSpd * dir, vy: 0,
+                    w: 84, h: 178,
+                    isPlayer: false, type: 'blower_gust', damage: sDmg(9),
+                    rotation: 0, noSpin: true, trailColor: '#f39c12',
+                    effect: 'push'
+                });
+                if (window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(1.35);
+                this.shockwaves.push({ x: originX, y: b.y + b.h * 0.45, radius: 16, maxRadius: 180, color: '#f39c12', alpha: 0.88 });
+                this.spawnBurst(originX, b.y + b.h * 0.45, 18, '#e67e22', 6.5, 20);
+                this.screenShake = 10;
+                break;
+            }
+
+            case 'pumpkin_volley': {
+                const targetX = this.player.x + this.player.w / 2;
+                const flight = 52;
+                const spreads = p2 ? [0.68, 0.90, 1.12, 1.32] : [0.76, 1.0, 1.24];
+                for (const s of spreads) {
+                    const vx = ((targetX - originX) / flight) * s;
+                    this.projectiles.push({
+                        x: originX, y: b.y + b.h * 0.25,
+                        vx: vx, vy: -10.4, g: 0.44, bounce: 0.65, bounces: 0,
+                        w: 44, h: 44,
+                        isPlayer: false, type: 'autumn_pumpkin', damage: sDmg(10),
+                        rotation: 0, trailColor: '#e67e22'
+                    });
+                }
+                if (window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(0.95);
+                else window.soundManager.playThrow();
+                this.spawnBurst(originX, b.y + b.h * 0.3, 12, '#e67e22', 5, 16);
+                break;
+            }
+
+            case 'leaf_cyclone': {
+                const fireCyclone = () => {
+                    if (b.hp <= 0) return;
+                    b.attackAnimTimer = 20;
+                    this.projectiles.push({
+                        x: originX, y: gy - 54,
+                        vx: (p2 ? 9.4 : 8.4) * pSpd * dir, vy: 0,
+                        w: 84, h: 54,
+                        isPlayer: false, type: 'leaf_cyclone', damage: sDmg(11),
+                        rotation: 0, noSpin: true, trailColor: '#e67e22'
+                    });
+                    if (window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(1.15);
+                    this.spawnBurst(originX, gy - 24, 14, '#f39c12', 6, 18);
+                };
+                fireCyclone();
+                if (p2) b.ai.pending.push({ delay: 30, fire: fireCyclone });
+                break;
+            }
+
+            case 'dual_vortex': {
+                const spd = (p2 ? 9.8 : 8.4) * pSpd;
+                const aimX = (this.player.x + this.player.w * 0.5) - originX;
+                const aimY = (this.player.y + this.player.h * 0.5) - (b.y + b.h * 0.48);
+                const baseAng = Math.atan2(aimY, aimX);
+                const offsets = p2 ? [-0.26, 0, 0.26] : [-0.18, 0.18];
+                for (const off of offsets) {
+                    const ang = baseAng + off;
+                    this.projectiles.push({
+                        x: originX, y: b.y + b.h * 0.45,
+                        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                        w: 48, h: 48,
+                        isPlayer: false, type: 'leaf_vortex', damage: sDmg(10),
+                        rotation: 0, trailColor: '#f39c12'
+                    });
+                }
+                if (window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(1.2);
+                this.spawnBurst(originX, b.y + b.h * 0.45, 14, '#f39c12', 5.5, 16);
+                break;
+            }
+
+            case 'dual_dive_gust': {
+                const fireBeam = () => {
+                    if (b.hp <= 0) return;
+                    b.attackAnimTimer = 18;
+                    const aimX = (this.player.x + this.player.w * 0.5) - originX;
+                    const aimY = (this.player.y + this.player.h * 0.5) - (b.y + b.h * 0.48);
+                    const ang = Math.atan2(aimY, aimX);
+                    const spd = 11.4 * pSpd;
+                    this.projectiles.push({
+                        x: originX, y: b.y + b.h * 0.42,
+                        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                        w: 96, h: 36,
+                        isPlayer: false, type: 'blower_gust', damage: sDmg(11),
+                        rotation: 0, noSpin: true, trailColor: '#f39c12',
+                        effect: 'push'
+                    });
+                    if (window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(1.3);
+                    this.spawnBurst(originX, b.y + b.h * 0.45, 14, '#ffd32a', 5.5, 16);
+                };
+                fireBeam();
+                if (p2) b.ai.pending.push({ delay: 24, fire: fireBeam });
+                break;
+            }
+
+            case 'fly_swoop': {
+                b.ai.charge = {
+                    dir: dir,
+                    speed: (p2 ? 15.0 : 12.6) * (diff.speedMult || 1),
+                    hitDone: false,
+                    reboundsLeft: 0,
+                    isAerial: true,
+                    isMarioFly: true
+                };
+                b.facing = dir;
+                if (window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(1.4);
+                this.screenShake = 11;
+                break;
+            }
+
+            case 'leaf_rain': {
+                const startX = b.x + b.w * 0.5 + dir * 80;
+                const cols = Math.min(8, Math.max(4, Math.floor(Math.abs((dir < 0 ? startX - 35 : canvas.width - 35 - startX)) / 115)));
+                for (let i = 0; i < cols; i++) {
+                    b.ai.pending.push({
+                        delay: 1 + i * 9,
+                        fire: () => {
+                            if (b.hp <= 0) return;
+                            const x = startX + dir * i * 110 - 22;
+                            const projType = i % 2 === 0 ? 'leaf_vortex' : 'autumn_pumpkin';
+                            this.projectiles.push({
+                                x, y: -48, vx: dir * 1.4, vy: 9.8 * pSpd, w: 44, h: 44,
+                                isPlayer: false, type: projType, damage: sDmg(10),
+                                rotation: 0, trailColor: '#e67e22'
+                            });
+                            this.spawnBurst(x + 22, 60, 5, '#f39c12', 3.5, 14);
+                        }
+                    });
+                }
+                if (window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(1.25);
+                break;
+            }
         }
     },
 
@@ -686,12 +863,16 @@ const BossAI = {
         b.facing = c.dir;
 
         if (c.isAerial) {
-            b.y = Math.max(76, Math.min(canvas.height - b.h - 54, b.y + (this.player.y - b.y) * 0.06));
+            const minY = 72;
+            const maxY = (this.level && this.level.mode === 'rocket_flight')
+                ? (canvas.height - b.h - 54)
+                : Math.max(120, this.player.groundY - b.h - 18);
+            b.y = Math.max(minY, Math.min(maxY, b.y + (this.player.y - b.y) * 0.06));
             if (Math.random() > 0.35) {
                 this.particles.push({
                     x: b.x + (c.dir < 0 ? b.w : 0), y: b.y + b.h * 0.5,
                     vx: -c.dir * (2.5 + Math.random() * 2), vy: (Math.random() - 0.5) * 2,
-                    life: 20, maxLife: 20, color: '#00d2d3', size: 6 + Math.random() * 4
+                    life: 20, maxLife: 20, color: c.isMarioFly ? (Math.random() > 0.5 ? '#f39c12' : '#e67e22') : '#00d2d3', size: 6 + Math.random() * 4
                 });
             }
         } else {
@@ -1084,6 +1265,62 @@ const BossAI = {
             return true;
         }
 
+        if (proj.type === 'blower_gust') {
+            ctx.save();
+            const base = color || '#f39c12';
+            const facing = Math.sign(proj.vx) || -1;
+            const grad = ctx.createLinearGradient(proj.x, proj.y, proj.x + proj.w, proj.y);
+            grad.addColorStop(0, 'rgba(243, 156, 18, 0.12)');
+            grad.addColorStop(0.5, color ? 'rgba(0, 210, 211, 0.72)' : 'rgba(255, 195, 42, 0.72)');
+            grad.addColorStop(1, 'rgba(230, 126, 34, 0.18)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(proj.x, proj.y, proj.w, proj.h, 18);
+            ctx.fill();
+            ctx.strokeStyle = base;
+            ctx.shadowColor = base;
+            ctx.shadowBlur = 14;
+            for (let k = 0; k < 3; k++) {
+                ctx.globalAlpha = 0.92 - k * 0.24;
+                ctx.lineWidth = 5.5 - k * 1.2;
+                ctx.beginPath();
+                const r = Math.min(proj.h * 0.55, 86) + k * 9;
+                const ox = cx - facing * (r * 0.55 + k * 10);
+                const a0 = facing > 0 ? -0.85 : Math.PI - 0.85;
+                ctx.arc(ox, cy, r, a0, a0 + 1.7);
+                ctx.stroke();
+            }
+            ctx.fillStyle = '#fff8dc';
+            ctx.font = '900 13px Outfit, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('💨 BLÄSER!', cx, cy);
+            ctx.restore();
+            return true;
+        }
+
+        if (proj.type === 'leaf_cyclone') {
+            ctx.save();
+            const grad = ctx.createLinearGradient(proj.x, 0, proj.x + proj.w, 0);
+            grad.addColorStop(0, 'rgba(230, 126, 34, 0.20)');
+            grad.addColorStop(0.5, color || 'rgba(243, 156, 18, 0.92)');
+            grad.addColorStop(1, 'rgba(211, 84, 0, 0.24)');
+            ctx.fillStyle = grad;
+            ctx.strokeStyle = color || '#ffd32a';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(proj.x, proj.y, proj.w, proj.h, 14);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#1b0d02';
+            ctx.font = '900 13px Outfit, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🍂 LAUB-WIRBEL!', cx, cy);
+            ctx.restore();
+            return true;
+        }
+
         if (proj.type === 'shout_blast' || proj.type === 'whistle_wave') {
             ctx.save();
             const base = color || (proj.type === 'shout_blast' ? '#ffd32a' : '#00d2d3');
@@ -1120,6 +1357,8 @@ const BossAI = {
             case 'laptop': return images.projectile_laptop;
             case 'fire_pizza': return images.fire_pizza;
             case 'melon_laser': return images.item_melon;
+            case 'leaf_vortex': return images.leaf_vortex;
+            case 'autumn_pumpkin': return images.autumn_pumpkin;
             default: return proj.isPlayer ? images.item_gesetz : images.red_card;
         }
     },

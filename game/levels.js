@@ -1,16 +1,14 @@
 /**
- * Thenerean Selvabankumar — v10 Mega-Expansion: 3 Kapitel × 10 Levels (30 Lehr-Etappen)
+ * Thenerean Selvabankumar — 5 Kapitel × 10 Levels (50 Lehr-Etappen)
  *
  * Struktur im Angry-Birds-Stil:
  *  - Kapitel 1 (Level 1–10):  Bern, GIBB & TukTuk-Ausbruch (Finale: TukTuk MK-I)
  *  - Kapitel 2 (Level 11–20): Mega-Melonen-Rakete, Kloten & Sri Lanka (Tung Sahur & Dual-GPU MK-II)
  *  - Kapitel 3 (Level 21–30): Orbit, Alpenfestung & Ultimatives EFZ 6.0 (Drone-TukTuk MK-III & Monika+Adam)
- *  - Kapitel 4 (Level 31–40): Alpen-Skilager — Ski-Abfahrt, Slalom, Rennen gegen Herr Adam,
- *                             Lawinen-Flucht & Schneeballschlacht (keine klassischen Bosskämpfe)
- *
- * Strenge Abwechslung:
- *  - Alle ungeraden Levels (1,3,5,...,29) sind reine Action/Parcours/Turm/Raketen-Stages (`hasBoss: false`).
- *  - Alle geraden Levels (2,4,6,...,30) sind einzigartige Boss- & Wellen-Kämpfe (0 Boss-Kämpfe direkt hintereinander).
+ *  - Kapitel 4 (Level 31–40): Herbststurm & Mario's Mega-Bläser — Goldener Berner Herbst,
+ *                             Laubbläser-Bodenkämpfe & Dual-Laubbläser Flug-Stages mit Mario!
+ *  - Kapitel 5 (Level 41–50): Alpen-Skilager — Ski-Abfahrt, Slalom, Rennen gegen Herr Adam,
+ *                             Lawinen-Flucht & Schneeballschlacht
  */
 
 const CHAPTERS_CONFIG = [
@@ -49,7 +47,7 @@ const CHAPTERS_CONFIG = [
         subtitle: "Stratosphäre, Cyber Drone TukTuk MK-III, Rückflug zur Erde & das Ultimative EFZ-Finale!",
         bgPath: "assets/backgrounds/bg_orbit_space.jpg",
         accentColor: "#00d2d3",
-        bossPreview: "Gesamt-Finale: Aufsicht + Monika & Adam (2230 HP)",
+        bossPreview: "Kapitel-Finale: Aufsicht + Monika & Adam (2230 HP)",
         bossAvatar: "assets/sprites/monika_avatar.png",
         trailerTitle: "KAPITEL 3 TRAILER: TO THE MOON & ZURÜCK ZUM EFZ 6.0"
     },
@@ -58,13 +56,26 @@ const CHAPTERS_CONFIG = [
         startIndex: 30,
         endIndex: 39,
         badge: "KAPITEL 4 • LEVEL 31–40",
+        title: "Herbststurm & Mario's Mega-Bläser",
+        subtitle: "Goldener Berner Herbst! Mario pustet dich mit dem Mega-Bläser weg & hebt mit 2 Laubbläsern ab!",
+        bgPath: "assets/backgrounds/bg_autumn_gibb.jpg",
+        accentColor: "#e67e22",
+        bossPreview: "Kapitel-Finale: Mario Dual-Bläser Flug-Boss (1150 HP)",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        trailerTitle: "KAPITEL 4 TRAILER: MARIO & DER ABSOLUTE MEGA-BLÄSER!"
+    },
+    {
+        chapter: 5,
+        startIndex: 40,
+        endIndex: 49,
+        badge: "KAPITEL 5 • LEVEL 41–50",
         title: "Alpen-Skilager mit Herr Adam",
         subtitle: "Frisbee-Talabfahrt ins Tal, Live-Slalom vs. Adam, Aktiver Skilift & Riesen-Schanze Weitsprung!",
         bgPath: "assets/backgrounds/bg_ski_alps.jpg",
         accentColor: "#45aaf2",
         bossPreview: "Kapitel-Finale: Gipfel-Talabfahrt & Schanze vs. Herr Adam",
         bossAvatar: "assets/sprites/adam_avatar.png",
-        trailerTitle: "KAPITEL 4 TRAILER: NIMM DAS FRISBEE UND FAHR!"
+        trailerTitle: "KAPITEL 5 TRAILER: NIMM DAS FRISBEE UND FAHR!"
     }
 ];
 window.CHAPTERS_CONFIG = CHAPTERS_CONFIG;
@@ -1579,12 +1590,528 @@ const LEVELS_CONFIG = [
     },
 
     // =========================================================================
-    // KAPITEL 4 (LEVEL 31–40): ALPEN-SKILAGER MIT HERR ADAM
+    // KAPITEL 4 (LEVEL 31–40): HERBSTSTURM & MARIO'S MEGA-BLÄSER
     // =========================================================================
     {
         id: 31,
         chapter: 4,
         yearText: "KAP. 4 • LEVEL 31",
+        name: "GIBB Herbst-Vorplatz: Laub-Sprint",
+        mode: "time_attack",
+        modeBadge: "🍂 HERBST-SPRINT",
+        featureTag: "🍂 KEIN BOSS! SPRINT DURCH LAUBHAUFEN & KÜRBISSE — GOLDENE BLÄTTER GEBEN +1.5s ZEIT!",
+        missionBadge: "🍂 HERBST-SPRINT",
+        timeLimitSec: 28,
+        hasBoss: false,
+        bgType: "autumn_gibb",
+        bgPath: "assets/backgrounds/bg_autumn_gibb.jpg",
+        accentColor: "#e67e22",
+        ambientStyle: "autumn",
+        targetDistance: 6400,
+        music: "assets/music/Optical_Glide.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: true,
+            duckObstacles: true,
+            lavaPits: false,
+            sprintPads: true,
+            platformStyle: "concrete",
+            clearPlatformUnder: true
+        },
+        bossType: "mario",
+        bossName: "Mario (Herbst-Check)",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 0,
+        bossLines: [
+            { text: "Willkomme zrugg, Thenereaner!", clip: "mario_willkommen_zrugg" },
+            { text: "Mir blaset straight away!", clip: "mario_blaset_straight_away" },
+            { text: "Schau mal da, Tarunan!", clip: "mario_schau_mal_da" }
+        ],
+        playerLines: [
+            { text: "Morgartenstrasse isch voller Laub & blockiert!", clip: "thenerean_morgarten_blockiert" },
+            { text: "Das isch de beschte Kaffee im Herbst!", clip: "thenerean_bester_kaffee" },
+            { text: "Niemert chunt an mir verbi!", clip: "thenerean_niemert_verbi" }
+        ],
+        obstacleTypes: ["leaf_pile", "autumn_pumpkin", "traffic_cone"],
+        collectibleTypes: ["item_autumn_leaf", "coffee", "energy_drink"]
+    },
+    {
+        id: 32,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 32",
+        name: "GIBB Hof: Mario & der Mega-Bläser",
+        mode: "direct_boss",
+        modeBadge: "🍂 MEGA-BLÄSER BOSS",
+        featureTag: "🍂 BOSSKAMPF! MARIO PUSTET DICH MIT DEM LAUBBLÄSER WEG — BLOCKE WINDSTÖSSE MIT [R]!",
+        missionBadge: "🍂 LAUB-KONTAINER",
+        hasBoss: true,
+        bgType: "autumn_gibb",
+        bgPath: "assets/backgrounds/bg_autumn_gibb.jpg",
+        accentColor: "#e67e22",
+        ambientStyle: "autumn",
+        targetDistance: 0,
+        music: "assets/music/Rewrite_The_Sky.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: true,
+            duckObstacles: false,
+            lavaPits: false,
+            sprintPads: false,
+            platformStyle: "concrete"
+        },
+        arenaSwitch: {
+            enabled: true,
+            label: "🍂 LAUB-KONTAINER",
+            icon: "🍂",
+            dmg: 80,
+            stunFrames: 80,
+            cooldownFrames: 460,
+            effectText: "🍂 LAUB-KONTAINER KIPPT AUF MARIO!"
+        },
+        bossShieldEnabled: true,
+        preBossEncounter: {
+            speaker: "Mario (Mega-Bläser)",
+            avatar: "assets/sprites/mario_avatar.png",
+            text: "Willkomme zrugg, Thenereaner! Hüt zeige dir d'absoluti Chraft vo mim absolute Mega-Bläser!",
+            clip: "mario_absolut_mega_blaeser",
+            playerResponse: "Was für en Laubbläser?! Ich ha s'geilschte GIBB-Setup — ich stah doch da!",
+            playerClip: "thenerean_geilschte_setup"
+        },
+        bossType: "mario",
+        bossName: "Mario (Mega-Bläser)",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 780,
+        bossLines: [
+            { text: "Hüt zeige dir d'absoluti Chraft vo mim absolute Mega-Bläser!", clip: "mario_absolut_mega_blaeser" },
+            { text: "Mir blaset straight away!", clip: "mario_blaset_straight_away" },
+            { text: "Das isch Schwiizer Super-Technik!", clip: "mario_schwiizer_super_technik" },
+            { text: "Let's-a go! Full Power!", clip: "mario_lets_go_full_power" },
+            { text: "Schau mal da, Tarunan!", clip: "mario_schau_mal_da" }
+        ],
+        playerLines: [
+            { text: "Herr Adam, ich stah doch da!", clip: "thenerean_stah" },
+            { text: "Niemert chunt an mir verbi!", clip: "thenerean_niemert_verbi" },
+            { text: "Das isch e absoluti Frechheit!", clip: "thenerean_frechheit" }
+        ],
+        obstacleTypes: ["leaf_pile", "autumn_pumpkin"],
+        collectibleTypes: ["item_autumn_leaf", "energy_drink", "law_book"]
+    },
+    {
+        id: 33,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 33",
+        name: "Rosengarten Bern: Kürbis & Laub-Parcours",
+        mode: "target_run_clear",
+        modeBadge: "🎯 HERBST-PARCOURS",
+        featureTag: "🎯 ZERSCHIESSE 6 HERBST-ZIELE MIT [E], WEICHE LAUBHAUFEN & KÜRBISSEN AUS!",
+        missionBadge: "🎯 HERBST-ZIELE",
+        targetsCount: 6,
+        hasBoss: false,
+        bgType: "autumn_park",
+        bgPath: "assets/backgrounds/bg_autumn_park.jpg",
+        accentColor: "#d35400",
+        ambientStyle: "autumn",
+        targetDistance: 7200,
+        music: "assets/music/Beyond_the_Frame.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: true,
+            duckObstacles: true,
+            lavaPits: false,
+            sprintPads: true,
+            platformStyle: "desk",
+            clearPlatformUnder: true
+        },
+        bossType: "mario",
+        bossName: "Herbst-Parcours Bern",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 0,
+        bossLines: [
+            { text: "Schau mal da, Tarunan!", clip: "mario_schau_mal_da" },
+            { text: "Das isch Schwiizer Super-Technik!", clip: "mario_schwiizer_super_technik" }
+        ],
+        playerLines: [
+            { text: "Ich ha s'geilschte Setup!", clip: "thenerean_geilschte_setup" },
+            { text: "Jetzt isch Sirünän de Gemini King!", clip: "thenerean_gemini_king" },
+            { text: "Das isch de beschte Kaffee!", clip: "thenerean_bester_kaffee" }
+        ],
+        obstacleTypes: ["leaf_pile", "autumn_pumpkin", "leaf_vortex"],
+        collectibleTypes: ["item_autumn_leaf", "coffee", "energy_drink", "law_book"]
+    },
+    {
+        id: 34,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 34",
+        name: "Herbst-Park: Mario fliegt mit 2 Laubbläsern!",
+        mode: "direct_boss",
+        modeBadge: "🌪️ DUAL-BLÄSER FLUG-BOSS",
+        featureTag: "🌪️ MARIO HEBT MIT 2 LAUBBLÄSERN AB! NUTZE PLATTFORMEN & FEUERE NACH OBEN MIT [E]/[F]/[Q]!",
+        missionBadge: "🌪️ FLUG-ARENA",
+        hasBoss: true,
+        bgType: "autumn_park",
+        bgPath: "assets/backgrounds/bg_autumn_park.jpg",
+        accentColor: "#f39c12",
+        ambientStyle: "autumn",
+        targetDistance: 0,
+        music: "assets/music/Override_the_Kill_Switch.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: true,
+            duckObstacles: false,
+            lavaPits: false,
+            sprintPads: false,
+            platformStyle: "desk"
+        },
+        arenaSwitch: {
+            enabled: true,
+            label: "🌬️ GEGENWIND-TURBINE",
+            icon: "🌬️",
+            dmg: 85,
+            stunFrames: 85,
+            cooldownFrames: 450,
+            effectText: "🌬️ GEGENWIND HOLT MARIO RUNTER!"
+        },
+        bossShieldEnabled: false,
+        preBossEncounter: {
+            speaker: "Mario (Dual-Bläser Flug)",
+            avatar: "assets/sprites/mario_avatar.png",
+            text: "Schau mal da, Tarunan! Mit dem Bläser flüg ich direkt id Luft — ZWEI Laubbläser uf Vollgas!",
+            clip: "mario_flueg_id_luft",
+            playerResponse: "Ihr sind all komplett verrückt!! Der fliegt eifach mit zwei Laubbläsern dur de Park!",
+            playerClip: "thenerean_komplett_verrueckt"
+        },
+        bossType: "mario_fly",
+        bossName: "Mario (Dual-Laubbläser)",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 860,
+        bossLines: [
+            { text: "Mit dem Bläser flüg ich direkt id Luft!", clip: "mario_flueg_id_luft" },
+            { text: "Vollgas gäh! D'Welt isch öisi Bühni!", clip: "mario_vollgas_buehni" },
+            { text: "Let's-a go! Full Power!", clip: "mario_lets_go_full_power" },
+            { text: "Das isch Schwiizer Super-Technik!", clip: "mario_schwiizer_super_technik" },
+            { text: "Prepare to witness the ultimate power of Mario!", clip: "mario_ultimate_power" }
+        ],
+        playerLines: [
+            { text: "Ihr sind all komplett verrückt!", clip: "thenerean_komplett_verrueckt" },
+            { text: "Ich mach di fertig!", clip: "thenerean_mach_fertig" },
+            { text: "Herr Adam, ich stah doch da!", clip: "thenerean_stah" }
+        ],
+        obstacleTypes: ["leaf_pile", "autumn_pumpkin"],
+        collectibleTypes: ["item_autumn_leaf", "energy_drink", "law_book"]
+    },
+    {
+        id: 35,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 35",
+        name: "Gurten-Turm: Flucht vor dem Laub-Tornado",
+        mode: "vertical_climb",
+        modeBadge: "🌪️ VERTIKAL-TURM",
+        featureTag: "🌪️ KLETTERE 135m HOCH ÜBER HERBST-PLATTFORMEN BEVOR MARIO'S LAUB-TORNADO DICH EINHOLT!",
+        missionBadge: "🌪️ TURM-FLUCHT",
+        climbGoalMeters: 135,
+        climbRiseSpeed: 0.92,
+        climbHazardName: "LAUB-TORNADO",
+        hasBoss: false,
+        bgType: "autumn_park",
+        bgPath: "assets/backgrounds/bg_autumn_park.jpg",
+        accentColor: "#e67e22",
+        ambientStyle: "autumn",
+        targetDistance: 0,
+        music: "assets/music/he_runs_the_game.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: true,
+            duckObstacles: false,
+            lavaPits: false,
+            sprintPads: false,
+            platformStyle: "desk"
+        },
+        bossType: "mario",
+        bossName: "Mario's Laub-Tornado",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 0,
+        bossLines: [
+            { text: "Mir blaset straight away!", clip: "mario_blaset_straight_away" },
+            { text: "Vollgas gäh! D'Welt isch öisi Bühni!", clip: "mario_vollgas_buehni" }
+        ],
+        playerLines: [
+            { text: "Niemert chunt an mir verbi!", clip: "thenerean_niemert_verbi" },
+            { text: "Ich rascht us — schneller nach obe!", clip: "thenerean_raste_aus" }
+        ],
+        obstacleTypes: ["leaf_pile", "autumn_pumpkin"],
+        collectibleTypes: ["item_autumn_leaf", "energy_drink", "coffee"]
+    },
+    {
+        id: 36,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 36",
+        name: "Herbst-Allee: GIBB-Wellen & Mario Overdrive",
+        mode: "wave_rush",
+        modeBadge: "🌊 3-WELLEN HERBST-GAUNTLET",
+        featureTag: "🌊 3 WELLEN! ERST HERBST-SCHÜLER, DANN HERR ADAM, ZULETZT MARIO IM MEGA-BLÄSER OVERDRIVE!",
+        missionBadge: "🌊 3 WELLEN",
+        hasBoss: true,
+        bgType: "autumn_gibb",
+        bgPath: "assets/backgrounds/bg_autumn_gibb.jpg",
+        accentColor: "#e67e22",
+        ambientStyle: "autumn",
+        targetDistance: 0,
+        music: "assets/music/Die_Rache_der_Maschine.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: true,
+            duckObstacles: false,
+            lavaPits: false,
+            sprintPads: false,
+            platformStyle: "concrete"
+        },
+        waves: [
+            {
+                title: "🌊 WELLE 1 / 3: HERBST-PAUSE SCHÜLER",
+                banner: "🍂 WELLE 1: LAUBSCHLACHT AUF DEM PAUSENPLATZ!",
+                primary: { name: "Herbst-GIBB Schüler", type: "gibb_student", hp: 280, avatar: "assets/sprites/gibb_student_avatar.png" },
+                partner: { name: "Kürbis-Kolleg", type: "gibb_student", hp: 260, avatar: "assets/sprites/gibb_student_avatar.png" }
+            },
+            {
+                title: "🌊 WELLE 2 / 3: HERR ADAM HERBST-TRAINING",
+                banner: "🥏 WELLE 2: HERR ADAM TESTET HERBST-FRISBEES!",
+                primary: { name: "Herr Adam (Herbst-Trainer)", type: "adam", hp: 520, avatar: "assets/sprites/adam_avatar.png" }
+            },
+            {
+                title: "🌊 WELLE 3 / 3: MARIO MEGA-BLÄSER OVERDRIVE",
+                banner: "🍂 WELLE 3: MARIO DREHT DEN MEGA-BLÄSER AUF MAXIMUM!",
+                primary: { name: "Mario (Mega-Bläser Overdrive)", type: "mario", hp: 880, avatar: "assets/sprites/mario_avatar.png" }
+            }
+        ],
+        bossType: "mario",
+        bossName: "Mario (Mega-Bläser Overdrive)",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 880,
+        bossLines: [
+            { text: "Hüt zeige dir d'absoluti Chraft vo mim absolute Mega-Bläser!", clip: "mario_absolut_mega_blaeser" },
+            { text: "Das isch Schwiizer Super-Technik!", clip: "mario_schwiizer_super_technik" },
+            { text: "Let's-a go! Full Power!", clip: "mario_lets_go_full_power" },
+            { text: "Mir blaset straight away!", clip: "mario_blaset_straight_away" }
+        ],
+        playerLines: [
+            { text: "Ich mach di fertig!", clip: "thenerean_mach_fertig" },
+            { text: "Niemert chunt an mir verbi!", clip: "thenerean_niemert_verbi" }
+        ],
+        obstacleTypes: ["leaf_pile"],
+        collectibleTypes: ["item_autumn_leaf", "energy_drink", "law_book"]
+    },
+    {
+        id: 37,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 37",
+        name: "Über Bern: Raketenflug im Herbststurm",
+        mode: "rocket_flight",
+        modeBadge: "🚀 HERBST-FLUG",
+        featureTag: "🚀 FLIEGE ÜBER DIE BERNER ALTSTADT & AARE — ZERLEGE LAUB-WIRBEL & KÜRBISSE MIT [E]!",
+        missionBadge: "🚀 BERN-FLUG",
+        rocketGoalDistance: 4600,
+        hasBoss: false,
+        bgType: "autumn_sky",
+        bgPath: "assets/backgrounds/bg_autumn_sky.jpg",
+        accentColor: "#f39c12",
+        ambientStyle: "autumn",
+        targetDistance: 4600,
+        music: "assets/music/Rewrite_The_Sky_RMX.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: false,
+            duckObstacles: false,
+            lavaPits: false,
+            sprintPads: false,
+            platformStyle: "concrete"
+        },
+        bossType: "mario_fly",
+        bossName: "Berner Herbststurm",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 0,
+        bossLines: [
+            { text: "Mit dem Bläser flüg ich direkt id Luft!", clip: "mario_flueg_id_luft" },
+            { text: "Vollgas gäh! D'Welt isch öisi Bühni!", clip: "mario_vollgas_buehni" }
+        ],
+        playerLines: [
+            { text: "Ab id Mega-Melonen-Rakete!", clip: "thenerean_mega_melone_rakete" },
+            { text: "TO THE MOON — über d'Aare!", clip: "thenerean_to_the_moon" }
+        ],
+        obstacleTypes: ["leaf_vortex", "autumn_pumpkin"],
+        collectibleTypes: ["item_autumn_leaf", "item_melon", "energy_drink"]
+    },
+    {
+        id: 38,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 38",
+        name: "Aare-Himmel: Luftduell vs. Doppel-Bläser Mario!",
+        mode: "rocket_flight",
+        modeBadge: "✈️ DUAL-BLÄSER LUFTDUELL",
+        featureTag: "✈️ LUFTKAMPF ÜBER BERN! MARIO FLIEGT MIT 2 LAUBBLÄSERN GEGEN DEINE MELONEN-RAKETE!",
+        missionBadge: "✈️ LUFTDUELL",
+        rocketGoalDistance: 1600,
+        hasBoss: true,
+        bgType: "autumn_sky",
+        bgPath: "assets/backgrounds/bg_autumn_sky.jpg",
+        accentColor: "#e67e22",
+        ambientStyle: "autumn",
+        targetDistance: 1600,
+        music: "assets/music/The_Virus_Is_The_Law.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: false,
+            duckObstacles: false,
+            lavaPits: false,
+            sprintPads: false,
+            platformStyle: "concrete"
+        },
+        preBossEncounter: {
+            speaker: "Mario (Dual-Bläser Himmel)",
+            avatar: "assets/sprites/mario_avatar.png",
+            text: "Mit dem Bläser flüg ich direkt id Luft! Vollgas gäh — d'Welt isch öisi Bühni!",
+            clip: "mario_vollgas_buehni",
+            playerResponse: "Mega-Melonen-Rakete vs. Zwei Laubbläser über Bern?! Let's go!",
+            playerClip: "thenerean_mega_melone_rakete"
+        },
+        bossType: "mario_fly",
+        bossName: "Mario (Dual-Bläser Himmel)",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 980,
+        bossLines: [
+            { text: "Mit dem Bläser flüg ich direkt id Luft!", clip: "mario_flueg_id_luft" },
+            { text: "Vollgas gäh! D'Welt isch öisi Bühni!", clip: "mario_vollgas_buehni" },
+            { text: "Prepare to witness the ultimate power of Mario!", clip: "mario_ultimate_power" },
+            { text: "Let's-a go! Full Power!", clip: "mario_lets_go_full_power" }
+        ],
+        playerLines: [
+            { text: "Mega-Melonen-Rakete!", clip: "thenerean_mega_melone_rakete" },
+            { text: "Ich mach di fertig!", clip: "thenerean_mach_fertig" }
+        ],
+        obstacleTypes: ["leaf_vortex", "autumn_pumpkin"],
+        collectibleTypes: ["item_autumn_leaf", "item_melon", "energy_drink"]
+    },
+    {
+        id: 39,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 39",
+        name: "Sturm-Korridor: Jagd vor dem Mega-Bläser!",
+        mode: "tuktuk_chase_boss",
+        chaserType: "mario",
+        modeBadge: "💨 MEGA-BLÄSER JAGD",
+        featureTag: "💨 MARIO JAGT DICH MIT DEM LAUBBLÄSER! RENN DURCH DEN HERBST-STURM ZUM BOSS-DUELL!",
+        missionBadge: "💨 LAUB-FLUCHT",
+        hasBoss: true,
+        bgType: "autumn_gibb",
+        bgPath: "assets/backgrounds/bg_autumn_gibb.jpg",
+        accentColor: "#d35400",
+        ambientStyle: "autumn",
+        targetDistance: 5600,
+        music: "assets/music/Motherboard_Bleeding.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: true,
+            duckObstacles: true,
+            lavaPits: false,
+            sprintPads: true,
+            platformStyle: "concrete",
+            clearPlatformUnder: true
+        },
+        preBossEncounter: {
+            speaker: "Mario (Vollgas)",
+            avatar: "assets/sprites/mario_avatar.png",
+            text: "Willkomme zrugg, Thenereaner! Mir blaset straight away — zeig was du chasch!",
+            clip: "mario_blaset_straight_away",
+            playerResponse: "Kein Schritt zurück! Ich stah doch da!",
+            playerClip: "thenerean_stah_bis_schluss"
+        },
+        bossType: "mario",
+        bossName: "Mario (Vollgas-Bläser)",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 940,
+        bossLines: [
+            { text: "Hüt zeige dir d'absoluti Chraft vo mim absolute Mega-Bläser!", clip: "mario_absolut_mega_blaeser" },
+            { text: "Das isch Schwiizer Super-Technik!", clip: "mario_schwiizer_super_technik" },
+            { text: "Mir blaset straight away!", clip: "mario_blaset_straight_away" },
+            { text: "Let's-a go! Full Power!", clip: "mario_lets_go_full_power" }
+        ],
+        playerLines: [
+            { text: "Ich stah bis zum Schluss!", clip: "thenerean_stah_bis_schluss" },
+            { text: "Chasch mi nöd schlah!", clip: "thenerean_chasch_mi_schlah" }
+        ],
+        obstacleTypes: ["leaf_pile", "autumn_pumpkin", "leaf_vortex"],
+        collectibleTypes: ["item_autumn_leaf", "coffee", "energy_drink"]
+    },
+    {
+        id: 40,
+        chapter: 4,
+        yearText: "KAP. 4 • LEVEL 40",
+        name: "KAPITEL-FINALE: Mario Dual-Bläser Full Power!",
+        mode: "direct_boss",
+        modeBadge: "👑 HERBST-FINALE (DUAL-FLUG)",
+        featureTag: "👑 KAPITEL 4 FINALE! MARIO FLIEGT MIT 2 LAUBBLÄSERN AUF FULL POWER — NUTZE PLATTFORMEN, [R] BLOCK & WIND-SCHALTER!",
+        missionBadge: "👑 HERBST-FINALE",
+        hasBoss: true,
+        bgType: "autumn_sky",
+        bgPath: "assets/backgrounds/bg_autumn_sky.jpg",
+        accentColor: "#f39c12",
+        ambientStyle: "autumn",
+        targetDistance: 0,
+        music: "assets/music/Crimson_Shell.mp3",
+        hasMiniBoss: false,
+        mechanics: {
+            platforms: true,
+            duckObstacles: false,
+            lavaPits: false,
+            sprintPads: false,
+            platformStyle: "concrete"
+        },
+        arenaSwitch: {
+            enabled: true,
+            label: "🍂 WIND-SCHUTZ SCHALTER",
+            icon: "🍂",
+            dmg: 95,
+            stunFrames: 90,
+            cooldownFrames: 440,
+            effectText: "🍂 MEGA-LAUBWAND STOPPT MARIO'S TURBINEN!"
+        },
+        bossShieldEnabled: true,
+        arenaFloorHazards: true,
+        preBossEncounter: {
+            speaker: "Mario (Dual-Bläser Full Power)",
+            avatar: "assets/sprites/mario_avatar.png",
+            text: "Hüt zeige dir d'absoluti Chraft vo mim absolute Mega-Bläser! Mit ZWEI Bläsern flüg ich direkt id Luft — Let's-a go, Full Power!",
+            clip: "mario_absolut_mega_blaeser",
+            playerResponse: "Der ultimative Herbststurm! Aber vor em Winter hol ich mir de Sieg — ICH STAH DOCH DA!",
+            playerClip: "thenerean_stah"
+        },
+        bossType: "mario_fly",
+        bossName: "Mario (Dual-Bläser Full Power)",
+        bossAvatar: "assets/sprites/mario_avatar.png",
+        bossHP: 1150,
+        bossLines: [
+            { text: "Hüt zeige dir d'absoluti Chraft vo mim absolute Mega-Bläser!", clip: "mario_absolut_mega_blaeser" },
+            { text: "Mit dem Bläser flüg ich direkt id Luft!", clip: "mario_flueg_id_luft" },
+            { text: "Das isch Schwiizer Super-Technik!", clip: "mario_schwiizer_super_technik" },
+            { text: "Vollgas gäh! D'Welt isch öisi Bühni!", clip: "mario_vollgas_buehni" },
+            { text: "Let's-a go! Full Power!", clip: "mario_lets_go_full_power" },
+            { text: "Prepare to witness the ultimate power of Mario!", clip: "mario_ultimate_power" }
+        ],
+        playerLines: [
+            { text: "Das isch dr Heiligi Gral!", clip: "thenerean_heilig_gral" },
+            { text: "Niemert chunt an mir verbi!", clip: "thenerean_niemert_verbi" },
+            { text: "Ich mach di fertig!", clip: "thenerean_mach_fertig" }
+        ],
+        obstacleTypes: ["leaf_pile", "autumn_pumpkin", "leaf_vortex"],
+        collectibleTypes: ["item_autumn_leaf", "energy_drink", "law_book"]
+    },
+
+    // =========================================================================
+    // KAPITEL 5 (LEVEL 41–50): ALPEN-SKILAGER MIT HERR ADAM
+    // =========================================================================
+    {
+        id: 41,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 41",
         name: "Ski-Talabfahrt: Nimm das Frisbee und fahr!",
         mode: "ski",
         modeBadge: "🥏 TALABFAHRT (LINKS → RECHTS)",
@@ -1630,9 +2157,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 32,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 32",
+        id: 42,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 42",
         name: "Live-Slalom gegen Herr Adam (Oben nach Unten)",
         mode: "ski",
         modeBadge: "🚩 LIVE-SLALOM (OBEN ↓ UNTEN)",
@@ -1680,9 +2207,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 33,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 33",
+        id: 43,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 43",
         name: "Sessellift-Sturm: Hochkämpfen am aktiven Skilift!",
         mode: "ski",
         modeBadge: "🚡 AKTIVER SKILIFT (BERGwärts)",
@@ -1725,9 +2252,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 34,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 34",
+        id: 44,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 44",
         name: "Riesen-Schanze: Ski-Weitsprung ins Tal (K-175m)!",
         mode: "ski",
         modeBadge: "🎿 SKI-WEITSPRUNG (LINKS → RECHTS)",
@@ -1771,9 +2298,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 35,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 35",
+        id: 45,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 45",
         name: "Schneeballschlacht an der Skihütte",
         mode: "snowball",
         modeBadge: "❄️ SCHNEEBALLSCHLACHT",
@@ -1808,9 +2335,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 36,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 36",
+        id: 46,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 46",
         name: "Lawinen-Talabfahrt: Flucht vom Gipfel ins Tal!",
         mode: "ski",
         modeBadge: "🏔️ LAWINEN-TALABFAHRT (LINKS → RECHTS)",
@@ -1858,9 +2385,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 37,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 37",
+        id: 47,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 47",
         name: "Gletscherbahn-Gefecht: Aktiver Skilift im Sturm!",
         mode: "ski",
         modeBadge: "🚡 SKILIFT EXTREM (BERGwärts)",
@@ -1903,9 +2430,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 38,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 38",
+        id: 48,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 48",
         name: "Super-G Slalom LIVE gegen Herr Adam",
         mode: "ski",
         modeBadge: "🚩 SUPER-G SLALOM (OBEN ↓ UNTEN)",
@@ -1953,9 +2480,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 39,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 39",
+        id: 49,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 49",
         name: "Monster-Skiflug-Schanze: 205m Alpen-Rekord!",
         mode: "ski",
         modeBadge: "🎿 MONSTER-SCHANZE (LINKS → RECHTS)",
@@ -2000,9 +2527,9 @@ const LEVELS_CONFIG = [
         collectibleTypes: ["coffee", "energy_drink"]
     },
     {
-        id: 40,
-        chapter: 4,
-        yearText: "KAP. 4 • LEVEL 40",
+        id: 50,
+        chapter: 5,
+        yearText: "KAP. 5 • LEVEL 50",
         name: "Grosses Kapitel-4-Finale: Das Gipfel-Rennen ins Tal!",
         mode: "ski",
         modeBadge: "🏆 FINALE: GIPFEL → TAL",

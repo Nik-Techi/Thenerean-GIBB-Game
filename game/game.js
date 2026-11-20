@@ -144,6 +144,14 @@ const imageSources = {
     sahur_attack: 'assets/sprites/characters/sahur_attack.png',
     drone_tuktuk: 'assets/sprites/characters/drone_tuktuk.png',
 
+    mario_sprite: 'assets/sprites/mario_sprite.png',
+    mario_idle: 'assets/sprites/characters/mario_idle.png',
+    mario_walk: 'assets/sprites/characters/mario_walk.png',
+    mario_windup: 'assets/sprites/characters/mario_windup.png',
+    mario_attack: 'assets/sprites/characters/mario_attack.png',
+    mario_fly_idle: 'assets/sprites/characters/mario_fly_idle.png',
+    mario_fly_attack: 'assets/sprites/characters/mario_fly_attack.png',
+
     gibb_student_idle: 'assets/sprites/characters/gibb_student_idle.png',
     gibb_student_walk: 'assets/sprites/characters/gibb_student_walk.png',
     gibb_student_windup: 'assets/sprites/characters/gibb_student_windup.png',
@@ -155,13 +163,14 @@ const imageSources = {
     thenerean_shout_avatar: 'assets/sprites/thenerean_shout_avatar.png',
     adam_avatar: 'assets/sprites/adam_avatar.png',
     monika_avatar: 'assets/sprites/monika_avatar.png',
+    mario_avatar: 'assets/sprites/mario_avatar.png',
     tuktuk_avatar: 'assets/sprites/tuktuk_avatar.png',
     tuktuk_dual_avatar: 'assets/sprites/tuktuk_dual_avatar.png',
     gibb_student_avatar: 'assets/sprites/gibb_student_avatar.png',
     sahur_avatar: 'assets/sprites/sahur_avatar.png',
     drone_tuktuk_avatar: 'assets/sprites/drone_tuktuk_avatar.png',
 
-    // Stage Backgrounds (Lobby, Intro Stage + All 3 Chapters / 30 Levels)
+    // Stage Backgrounds (Lobby, Intro Stage + All 5 Chapters / 50 Levels)
     bg_lobby: 'assets/backgrounds/bg_lobby.jpg',
     bg_intro_stage: 'assets/backgrounds/bg_intro_stage.jpg',
     bg_story_intro_crazy: 'assets/backgrounds/bg_story_intro_crazy.jpg',
@@ -180,6 +189,9 @@ const imageSources = {
     bg_srilanka_jungle: 'assets/backgrounds/bg_srilanka_jungle.jpg',
     bg_orbit_space: 'assets/backgrounds/bg_orbit_space.jpg',
     bg_castle_alps: 'assets/backgrounds/bg_castle_alps.jpg',
+    bg_autumn_gibb: 'assets/backgrounds/bg_autumn_gibb.jpg',
+    bg_autumn_park: 'assets/backgrounds/bg_autumn_park.jpg',
+    bg_autumn_sky: 'assets/backgrounds/bg_autumn_sky.jpg',
     bg_ski_alps: 'assets/backgrounds/bg_ski_alps.jpg',
     bg_ski_downhill: 'assets/backgrounds/bg_ski_downhill.jpg',
     bg_ski_slalom: 'assets/backgrounds/bg_ski_slalom.jpg',
@@ -194,6 +206,10 @@ const imageSources = {
     item_diplom: 'assets/sprites/item_diplom.png',
     item_jeton: 'assets/sprites/item_jeton.png',
     item_melon: 'assets/sprites/item_melon.png',
+    item_autumn_leaf: 'assets/sprites/item_autumn_leaf.png',
+    leaf_vortex: 'assets/sprites/leaf_vortex.png',
+    autumn_pumpkin: 'assets/sprites/autumn_pumpkin.png',
+    leaf_pile: 'assets/sprites/leaf_pile.png',
     fire_pizza: 'assets/sprites/fire_pizza.png',
     projectile_mega: 'assets/sprites/projectile_mega.png',
     basketball: 'assets/sprites/basketball.png',
@@ -932,12 +948,13 @@ class Game {
             this.arenaSwitch.x = Math.round(canvas.width * 0.17);
         }
         if (this.boss) {
-            if (this.boss.type === 'drone_tuktuk') {
-                this.boss.h = Math.round(138 * scale);
-                this.boss.w = Math.round(170 * scale);
+            if (this.boss.type === 'drone_tuktuk' || this.boss.type === 'mario_fly') {
+                const isFlyMario = this.boss.type === 'mario_fly';
+                this.boss.h = Math.round((isFlyMario ? 168 : 138) * scale);
+                this.boss.w = Math.round((isFlyMario ? 148 : 170) * scale);
                 this.boss.y = Math.max(76, Math.min(canvas.height - this.boss.h - 54, this.boss.y));
             } else {
-                const bh = this.isTukTukType(this.boss.type) ? 195 : (this.boss.type === 'tung_sahur' ? 172 : 162);
+                const bh = this.isTukTukType(this.boss.type) ? 195 : (this.boss.type === 'tung_sahur' ? 172 : (this.boss.type === 'mario' ? 166 : 162));
                 this.boss.h = Math.round(bh * scale);
                 this.boss.y = newGroundY - this.boss.h;
             }
@@ -1754,6 +1771,24 @@ class Game {
                     { clip: 'adam_hilf_mir', text: '"Hilf mir!"' }
                 ]
             },
+            mario: {
+                accent: '#e67e22',
+                role: 'HERBST-BOSS • MEISTER DES MEGA-BLÄSERS',
+                name: 'Mario (Mega-Bläser)',
+                sprite: 'assets/sprites/characters/mario_idle.png',
+                bio: 'Beherrscht den goldenen Berner Herbst mit Schwiizer Super-Technik: Am Boden pustet er Thenerean mit seinem Mega-Laubbläser weg — und im Turbo-Modus hebt er einfach mit ZWEI Laubbläsern direkt in die Luft ab!',
+                stats: [['WAFFE', '🍂 Mega-Bläser'], ['FLUG-MODUS', '🌪️ 2× Laubbläser'], ['SCHWÄCHE', '🛡 Block [R]']],
+                sounds: [
+                    { clip: 'mario_absolut_mega_blaeser', text: '"Hüt zeige dir d\'absoluti Chraft vo mim absolute Mega-Bläser!"' },
+                    { clip: 'mario_flueg_id_luft', text: '"Mit dem Bläser flüg ich direkt id Luft!"' },
+                    { clip: 'mario_schwiizer_super_technik', text: '"Das isch Schwiizer Super-Technik!"' },
+                    { clip: 'mario_vollgas_buehni', text: '"Vollgas gäh! D\'Welt isch öisi Bühni!"' },
+                    { clip: 'mario_blaset_straight_away', text: '"Mir blaset straight away!"' },
+                    { clip: 'mario_lets_go_full_power', text: '"Let\'s-a go! Full Power!"' },
+                    { clip: 'mario_willkommen_zrugg', text: '"Willkomme zrugg, Thenereaner!"' },
+                    { clip: 'mario_schau_mal_da', text: '"Schau mal da, Tarunan!"' }
+                ]
+            },
             tuktuk_dual: {
                 accent: '#ff6348',
                 role: 'MONSTER-BOSS • DUAL-GPU MK-II',
@@ -2383,7 +2418,8 @@ class Game {
             '1': { ico: '📖', label: 'KAPITEL 1' },
             '2': { ico: '🚀', label: 'KAPITEL 2' },
             '3': { ico: '🛸', label: 'KAPITEL 3' },
-            '4': { ico: '🎿', label: 'KAPITEL 4' },
+            '4': { ico: '🍂', label: 'KAPITEL 4' },
+            '5': { ico: '🎿', label: 'KAPITEL 5' },
             'all': { ico: '🌟', label: 'ALLE' }
         };
         if (this.ui.lvlChapTabs) {
@@ -3113,6 +3149,18 @@ class Game {
                     idle: 'assets/sprites/characters/drone_tuktuk.png',
                     rage: 'assets/sprites/characters/drone_tuktuk.png'
                 }
+            },
+            mario: {
+                key: 'mario', name: 'MARIO (MEGA-BLÄSER)', tag: 'MARIO', tagClass: 'tag-orange',
+                faces: 'left', wide: false,
+                sprites: {
+                    idle: 'assets/sprites/characters/mario_idle.png',
+                    walk: 'assets/sprites/characters/mario_walk.png',
+                    windup: 'assets/sprites/characters/mario_windup.png',
+                    attack: 'assets/sprites/characters/mario_attack.png',
+                    fly: 'assets/sprites/characters/mario_fly_idle.png',
+                    fly_attack: 'assets/sprites/characters/mario_fly_attack.png'
+                }
             }
         };
     }
@@ -3171,9 +3219,26 @@ class Game {
         };
 
         CHAPTER_TRAILERS[4] = {
-            badgeText: '🎿 KAPITEL 4 TRAILER • LEVEL 31–40',
+            badgeText: '🍂 KAPITEL 4 TRAILER • LEVEL 31–40',
+            title: "HERBSTSTURM & MARIO'S MEGA-BLÄSER",
+            context: 'Goldener Herbst in Bern! Mario taucht vor der GIBB mit seinem Mega-Laubbläser auf — und startet mit ZWEI Laubbläsern in den Himmel!',
+            bgPath: 'assets/backgrounds/bg_autumn_gibb.jpg',
+            bgKey: 'bg_autumn_gibb',
+            left: 'mario',
+            right: 'thenerean',
+            beats: [
+                { side: 'left',  actor: 'mario',     pose: 'idle',   text: "Willkomme zrugg, Thenereaner! Hüt zeige dir d'absoluti Chraft vo mim absolute Mega-Bläser!", clip: 'mario_absolut_mega_blaeser', emoji: '🍂', quote: 'DER ABSOLUTE MEGA-BLÄSER!', dur: 4.6 },
+                { side: 'right', actor: 'thenerean', pose: 'jump',   text: "Was für en Laubbläser?! Überall flüged Kürbisse & Laubhaufen dur de Hof!", clip: 'thenerean_komplett_verrueckt', emoji: '🎃', quote: 'HERBSTSTURM AN DER GIBB!', dur: 4.4 },
+                { side: 'left',  actor: 'mario',     pose: 'attack', text: "Das isch Schwiizer Super-Technik! Mir blaset straight away!", clip: 'mario_schwiizer_super_technik', emoji: '💨', quote: 'SCHWIIZER SUPER-TECHNIK!', dur: 4.3 },
+                { side: 'left',  actor: 'mario',     pose: 'fly',    text: "Schau mal da, Tarunan! Mit dem Bläser flüg ich direkt id Luft — Vollgas gäh!", clip: 'mario_flueg_id_luft', emoji: '🌪️', quote: 'DUAL-LAUBBLÄSER FLUGMODUS!', dur: 4.5 },
+                { side: 'right', actor: 'thenerean', pose: 'block',  text: "Kapitel 4 (Level 31–40): Ob am Bode oder über dr Aare — ich stah doch da!", clip: 'thenerean_stah', emoji: '🍁', quote: 'HERBST-FINALE VS. MARIO!', dur: 4.5 }
+            ]
+        };
+
+        CHAPTER_TRAILERS[5] = {
+            badgeText: '🎿 KAPITEL 5 TRAILER • LEVEL 41–50',
             title: 'ALPEN-SKILAGER MIT HERR ADAM',
-            context: 'EFZ in der Tasche — zur Belohnung geht es ins Skilager. Nur hat niemand Skis dabei: gefahren wird auf dem Frisbee!',
+            context: 'Herbststurm überlebt — zur Belohnung geht es ins Skilager. Nur hat niemand Skis dabei: gefahren wird auf dem Frisbee!',
             bgPath: 'assets/backgrounds/bg_ski_alps.jpg',
             bgKey: 'bg_ski_alps',
             left: 'adam',
@@ -3183,7 +3248,7 @@ class Game {
                 { side: 'left',  actor: 'adam',      pose: 'throw',  text: "Silvankumar! Skis gits keini — nimm das Frisbee und fahr!", clip: 'adam_nimm_frisbee_fahr', emoji: '🥏', quote: 'FRISBEE STATT SKI!', dur: 4.5 },
                 { side: 'right', actor: 'thenerean', pose: 'jump',   text: "Das isch e absoluti Frechheit! Aber guet — Slalom, Schanze, alles!", clip: 'thenerean_frechheit', emoji: '🎿', quote: 'ABFAHRT, SLALOM & RENNEN!', dur: 4.4 },
                 { side: 'left',  actor: 'monika',    pose: 'point',  text: "Und Pünktlichkeit gilt au am Berg! D'Lawine wartet nöd uf di!", clip: 'monika_puenktlichkeit', emoji: '🌨️', quote: 'LAWINE VON DER SEITE!', dur: 4.4 },
-                { side: 'right', actor: 'thenerean', pose: 'block',  text: "Kapitel 4 (Level 31–40): Wer zerscht im Tal isch, gwünnt — und das bin ICH!", clip: 'thenerean_niemert_verbi', emoji: '🏁', quote: 'RENNEN INS TAL!', dur: 4.5 }
+                { side: 'right', actor: 'thenerean', pose: 'block',  text: "Kapitel 5 (Level 41–50): Wer zerscht im Tal isch, gwünnt — und das bin ICH!", clip: 'thenerean_niemert_verbi', emoji: '🏁', quote: 'RENNEN INS TAL!', dur: 4.5 }
             ]
         };
 
@@ -3874,21 +3939,23 @@ class Game {
             ch.attackCooldown = Math.max(105, Math.round(baseCd / (diff.aggroMult || 1)));
             ch.warnTimer = 0;
             this.updateMissionPill();
-            window.soundManager.playThrow();
+            const isMarioChaser = this.level && this.level.chaserType === 'mario';
+            if (isMarioChaser && window.soundManager.playLeafBlower) window.soundManager.playLeafBlower(1.0);
+            else window.soundManager.playThrow();
             this.projectiles.push({
                 x: ch.x + ch.w,
-                y: gy - 44,
+                y: gy - 48,
                 vx: 9.0 * (diff.projSpeedMult || 1),
                 vy: 0,
-                w: 44,
-                h: 36,
+                w: isMarioChaser ? 48 : 44,
+                h: isMarioChaser ? 48 : 36,
                 isPlayer: false,
-                type: 'broken_cable',
+                type: isMarioChaser ? 'leaf_vortex' : 'broken_cable',
                 damage: Math.max(4, Math.round(8 * (diff.dmgMult || 1))),
                 rotation: 0,
-                trailColor: '#ff6348'
+                trailColor: isMarioChaser ? '#f39c12' : '#ff6348'
             });
-            this.spawnBurst(ch.x + ch.w, gy - 26, 8, '#ff6348', 5, 14);
+            this.spawnBurst(ch.x + ch.w, gy - 26, 8, isMarioChaser ? '#f39c12' : '#ff6348', 5, 14);
         }
 
         // Exhaust smoke behind chasing TukTuk
@@ -3935,6 +4002,8 @@ class Game {
         const scale = Math.max(0.78, Math.min(1.38, canvas.height / 720));
         const getWaveSize = (type) => {
             if (this.isTukTukType(type)) return { w: Math.round(175 * scale), h: Math.round(195 * scale) };
+            if (type === 'mario_fly') return { w: Math.round(145 * scale), h: Math.round(168 * scale) };
+            if (type === 'mario') return { w: Math.round(104 * scale), h: Math.round(166 * scale) };
             if (type === 'tung_sahur') return { w: Math.round(108 * scale), h: Math.round(172 * scale) };
             return { w: Math.round(92 * scale), h: Math.round(160 * scale) };
         };
@@ -3942,14 +4011,16 @@ class Game {
         const pSpec = wave.primary;
         const pSize = getWaveSize(pSpec.type);
         const pHp = this.scaleBossHP(pSpec.hp);
+        const pIsAerial = pSpec.type === 'mario_fly' || pSpec.type === 'drone_tuktuk';
         this.boss = {
             name: pSpec.name,
             type: pSpec.type,
+            isAerial: pIsAerial,
             isWaveEnemy: true,
             isMiniBoss: true,
             avatar: pSpec.avatar || 'assets/sprites/gibb_student_avatar.png',
             x: canvas.width * (this.isTukTukType(pSpec.type) ? 0.62 : (wave.partner ? 0.67 : 0.74)),
-            y: groundPos - pSize.h,
+            y: pIsAerial ? Math.max(78, Math.round(groundPos - pSize.h - 155 * scale)) : (groundPos - pSize.h),
             w: pSize.w,
             h: pSize.h,
             hp: pHp,
@@ -4307,11 +4378,22 @@ class Game {
             return;
         }
 
+        const lawSpawnX = dir > 0 ? this.player.x + this.player.w * 0.72 : this.player.x - 20;
+        const lawSpawnY = this.player.y + this.player.h * 0.38;
+        let lawVy = 0.0;
+        if (this.boss && this.boss.hp > 0 && this.boss.isAerial) {
+            const dx = (this.boss.x + this.boss.w * 0.5) - lawSpawnX;
+            if (Math.sign(dx) === dir && Math.abs(dx) > 40) {
+                const dy = (this.boss.y + this.boss.h * 0.45) - lawSpawnY;
+                const steps = Math.max(10, Math.abs(dx) / 15.0);
+                lawVy = Math.max(-7.5, Math.min(4.5, dy / steps));
+            }
+        }
         this.projectiles.push({
-            x: dir > 0 ? this.player.x + this.player.w * 0.72 : this.player.x - 20,
-            y: this.player.y + this.player.h * 0.38,
+            x: lawSpawnX,
+            y: lawSpawnY,
             vx: 15.0 * dir,
-            vy: 0.0,
+            vy: lawVy,
             w: 44,
             h: 44,
             type: 'law_book',
@@ -4358,11 +4440,22 @@ class Game {
         this.shockwaves.push({ x: cx, y: cy, radius: 16, maxRadius: 210, color: '#ffd32a', alpha: 0.9 });
         this.shockwaves.push({ x: cx, y: cy, radius: 10, maxRadius: 150, color: '#00d2d3', alpha: 0.85 });
 
+        const megaSpawnX = dir > 0 ? this.player.x + this.player.w * 0.72 : this.player.x - 90;
+        const megaSpawnY = this.player.y + this.player.h * 0.18;
+        let megaVy = 0.0;
+        if (this.boss && this.boss.hp > 0 && this.boss.isAerial && !(this.level && this.level.mode === 'rocket_flight')) {
+            const dx = (this.boss.x + this.boss.w * 0.5) - megaSpawnX;
+            if (Math.sign(dx) === dir && Math.abs(dx) > 40) {
+                const dy = (this.boss.y + this.boss.h * 0.45) - (megaSpawnY + 36);
+                const steps = Math.max(10, Math.abs(dx) / 17.5);
+                megaVy = Math.max(-7.5, Math.min(4.5, dy / steps));
+            }
+        }
         this.projectiles.push({
-            x: dir > 0 ? this.player.x + this.player.w * 0.72 : this.player.x - 90,
-            y: this.player.y + this.player.h * 0.18,
+            x: megaSpawnX,
+            y: megaSpawnY,
             vx: 17.5 * dir,
-            vy: 0.0,
+            vy: megaVy,
             w: 96,
             h: 72,
             type: 'mega_beam',
@@ -4417,11 +4510,21 @@ class Game {
                 if (this.isPaused) return;
                 if (this.state !== GAME_STATE.RUNNING && this.state !== GAME_STATE.BOSS_FIGHT && this.state !== GAME_STATE.DEMO) return;
                 this.player.attackAnimTimer = Math.max(this.player.attackAnimTimer, 10);
-                const spreadY = (Math.random() - 0.5) * 3.4;
+                const fx0 = dir > 0 ? this.player.x + this.player.w * 0.68 : this.player.x - 30;
+                const fy0 = this.player.y + this.player.h * 0.32 + (Math.random() - 0.5) * 26;
+                let baseVy = 0;
+                if (this.boss && this.boss.hp > 0 && this.boss.isAerial && !(this.level && this.level.mode === 'rocket_flight')) {
+                    const dx = (this.boss.x + this.boss.w * 0.5) - fx0;
+                    if (Math.sign(dx) === dir && Math.abs(dx) > 40) {
+                        const dy = (this.boss.y + this.boss.h * 0.45) - fy0;
+                        baseVy = Math.max(-7.2, Math.min(4.0, dy / Math.max(10, Math.abs(dx) / 16.5)));
+                    }
+                }
+                const spreadY = baseVy + (Math.random() - 0.5) * 3.4;
                 const speed = (15.0 + Math.random() * 3.8) * dir;
                 this.projectiles.push({
-                    x: dir > 0 ? this.player.x + this.player.w * 0.68 : this.player.x - 30,
-                    y: this.player.y + this.player.h * 0.32 + (Math.random() - 0.5) * 26,
+                    x: fx0,
+                    y: fy0,
                     vx: speed,
                     vy: spreadY,
                     w: 48,
@@ -4675,8 +4778,11 @@ class Game {
         const isDuo = this.level.bossType === 'duo';
         const isTukTuk = this.isTukTukType(this.level.bossType);
         const isDrone = this.level.bossType === 'drone_tuktuk';
+        const isMarioFly = this.level.bossType === 'mario_fly';
+        const isMario = this.level.bossType === 'mario';
         const isSahur = this.level.bossType === 'tung_sahur';
         const isRocketMode = this.level && this.level.mode === 'rocket_flight';
+        const isAerialBoss = isDrone || isMarioFly;
         this.chaser = null;
         this.resetCombatExtras();
         if (!isRocketMode) {
@@ -4688,19 +4794,21 @@ class Game {
         }
         const isL10StageB = this.level && this.level.mode === 'final_efz_gauntlet';
         this.floorHazardCooldown = (this.level && this.level.arenaFloorHazards) ? (isL10StageB ? 260 : 300) : 0;
-        const bossH = Math.round((isDrone ? 138 : (isTukTuk ? 195 : (isSahur ? 172 : 162))) * scale);
-        const bossW = Math.round((isDrone ? 170 : (isTukTuk ? 175 : (isSahur ? 108 : 94))) * scale);
-        const bossY = isDrone
-            ? Math.max(76, Math.round(canvas.height * 0.38 - bossH * 0.5))
+        const bossH = Math.round((isDrone ? 138 : (isMarioFly ? 168 : (isTukTuk ? 195 : (isSahur ? 172 : (isMario ? 166 : 162))))) * scale);
+        const bossW = Math.round((isDrone ? 170 : (isMarioFly ? 148 : (isTukTuk ? 175 : (isSahur ? 108 : (isMario ? 104 : 94))))) * scale);
+        const bossY = isAerialBoss
+            ? (isRocketMode
+                ? Math.max(76, Math.round(canvas.height * 0.38 - bossH * 0.5))
+                : Math.max(82, Math.round(groundPos - bossH - 160 * scale)))
             : (groundPos - bossH);
         const mainHp = this.scaleBossHP(this.level.bossHP);
 
         this.boss = {
             name: this.level.bossName,
             type: this.level.bossType,
-            isAerial: isDrone,
+            isAerial: isAerialBoss,
             avatar: this.level.bossAvatar,
-            x: canvas.width * (isDuo ? 0.65 : (isDrone || isTukTuk ? 0.70 : 0.74)),
+            x: canvas.width * (isDuo ? 0.65 : (isAerialBoss || isTukTuk ? 0.68 : 0.74)),
             y: bossY,
             w: bossW,
             h: bossH,
@@ -6055,6 +6163,29 @@ class Game {
             if (this.boss.x < canvas.width * 0.46) this.boss.moveDir = 1;
             else if (this.boss.x > canvas.width - this.boss.w - 30) this.boss.moveDir = -1;
 
+            // Aerial figure-8 hover & twin leaf-blower thruster leaf particles for Mario Fly in ground arenas
+            if (this.boss.isAerial) {
+                const hoverCenter = Math.max(92, this.player.groundY - this.boss.h - 148);
+                const targetY = hoverCenter + Math.sin(this.animClock * 2.4) * 58;
+                if (this.bossCanMove(this.boss)) {
+                    this.boss.y += (targetY - this.boss.y) * 0.055;
+                }
+                const maxAirY = Math.max(90, this.player.groundY - this.boss.h - 24);
+                this.boss.y = Math.max(70, Math.min(maxAirY, this.boss.y));
+                if (this.boss.type === 'mario_fly' && Math.random() > 0.35) {
+                    const side = Math.random() > 0.5 ? 0.24 : 0.76;
+                    this.particles.push({
+                        x: this.boss.x + this.boss.w * side,
+                        y: this.boss.y + this.boss.h * 0.86,
+                        vx: (Math.random() - 0.5) * 3.2,
+                        vy: 3.4 + Math.random() * 2.6,
+                        life: 24, maxLife: 24,
+                        color: ['#f39c12', '#e67e22', '#ffd32a', '#d35400'][Math.floor(Math.random() * 4)],
+                        size: 5 + Math.random() * 4
+                    });
+                }
+            }
+
             // Burning GPU / Overclock smoke effect on TukTuk bosses
             if (isMainTukTuk && Math.random() > 0.48) {
                 const isDual = this.boss.type === 'tuktuk_dual_gpu';
@@ -6443,10 +6574,23 @@ class Game {
     }
 
     onCollectItem(type) {
-        if (this.level && this.level.mode === 'time_attack' && (type === 'coffee' || type === 'energy_drink')) {
-            this.timeRemaining += 1.0;
+        if (this.level && this.level.mode === 'time_attack' && (type === 'coffee' || type === 'energy_drink' || type === 'item_autumn_leaf')) {
+            const bonusSec = type === 'item_autumn_leaf' ? 1.5 : 1.0;
+            this.timeRemaining += bonusSec;
             this.updateMissionPill();
-            this.addFloatingText("⏱️ +1s ZEIT!", this.player.x + 30, this.player.y - 38, '#ffd32a', 20);
+            this.addFloatingText(`⏱️ +${bonusSec}s ZEIT!`, this.player.x + 30, this.player.y - 38, '#ffd32a', 20);
+        }
+
+        if (type === 'item_autumn_leaf') {
+            window.soundManager.playCollect();
+            this.player.hp = Math.min(this.player.maxHp, this.player.hp + 18);
+            this.player.megaEnergy = Math.min(this.player.maxMegaEnergy, this.player.megaEnergy + 30);
+            this.player.score = Math.min(6.0, +(this.player.score + 0.1).toFixed(1));
+            this.updateBars();
+            this.addFloatingText("🍁 GOLD-LAUB! +18 HP & +30% MEGA", this.player.x + 25, this.player.y - 16, '#f39c12', 19);
+            this.spawnBurst(this.player.x + this.player.w * 0.5, this.player.y + this.player.h * 0.38, 16, '#f39c12', 6, 18);
+            this.spawnBurst(this.player.x + this.player.w * 0.5, this.player.y + this.player.h * 0.38, 10, '#e67e22', 5, 16);
+            return;
         }
 
         if (type === 'item_melon') {
@@ -6689,7 +6833,7 @@ class Game {
             const nextIdx = this.currentLevelIndex + 1;
             if (nextIdx < LEVELS_CONFIG.length && this.isChapterOpenerIndex(nextIdx)) {
                 const nextChap = LEVELS_CONFIG[nextIdx].chapter;
-                const chapIcon = { 2: '🚀', 3: '🛸', 4: '🎿' }[nextChap] || '🎬';
+                const chapIcon = { 2: '🚀', 3: '🛸', 4: '🍂', 5: '🎿' }[nextChap] || '🎬';
                 this.ui.btnNextLvl.textContent = `${chapIcon} KAPITEL ${nextChap} TRAILER STARTEN ▶`;
             } else if (nextIdx < LEVELS_CONFIG.length) {
                 this.ui.btnNextLvl.textContent = 'NÄCHSTES LEHRJAHR ANTRETEN ▶';
@@ -6775,6 +6919,11 @@ class Game {
             title = '🥏 VON HERR ADAM ABGEWORFEN!';
             desc = 'Herr Adams Sportgeräte waren schneller! Ducke dich bei hohen Würfen [CTRL] und kontere mit Perfekt-Block [R]!';
             quote = '"Silvankumar, ist der Thenerean da?! Da hast du 20 Frisbees!"';
+        } else if (reason === 'leaf_vortex' || reason === 'blower_gust' || reason === 'leaf_cyclone' || reason === 'autumn_pumpkin' || (this.level && this.level.chapter === 4 && (reason === 'chaser' || reason === 'boss'))) {
+            badge = 'MEGA-BLÄSER K.O.';
+            title = '🍂 VON MARIO WEGGEPUSTET!';
+            desc = 'Marios Laubbläser hatte zu viel Druck! Blocke Windstösse mit [R], springe über Laub-Zyklone und nutze die Plattformen gegen seinen Dual-Bläser Flug!';
+            quote = '"Hüt zeige dir d\'absoluti Chraft vo mim absolute Mega-Bläser! Vollgas gäh!"';
         }
 
         const customLose = this.customLoseTexts[reason];
@@ -6804,6 +6953,8 @@ class Game {
             loseClip = 'thenerean_raste_aus';
         } else if (reason === 'floor_zone') {
             loseClip = 'monika_abu_eingesperrt';
+        } else if (reason === 'leaf_vortex' || reason === 'blower_gust' || reason === 'leaf_cyclone' || reason === 'autumn_pumpkin' || (this.level && this.level.chapter === 4)) {
+            loseClip = 'mario_absolut_mega_blaeser';
         }
         if (customLose && customLose.clip) loseClip = customLose.clip;
         window.soundManager.playClip(loseClip);
@@ -6992,6 +7143,9 @@ class Game {
         if (bg === 'srilanka_jungle') return 'bg_srilanka_jungle';
         if (bg === 'orbit_space') return 'bg_orbit_space';
         if (bg === 'castle_alps') return 'bg_castle_alps';
+        if (bg === 'autumn_gibb') return 'bg_autumn_gibb';
+        if (bg === 'autumn_park') return 'bg_autumn_park';
+        if (bg === 'autumn_sky') return 'bg_autumn_sky';
         if (bg === 'ski_alps') return 'bg_ski_alps';
         return 'bg_gibb_entrance';
     }
@@ -7034,7 +7188,7 @@ class Game {
             let tileIdx = Math.floor(safeScroll / Math.max(1, tileW));
             let startX = -(safeScroll - tileIdx * tileW);
             // Mirror alternating tiles on text-free scenic sky stages so clouds & skylines join 100% seamlessly
-            const allowMirrorTile = bgKey === 'bg_sky_rocket';
+            const allowMirrorTile = bgKey === 'bg_sky_rocket' || bgKey === 'bg_autumn_sky';
 
             while (startX < canvas.width + tileW) {
                 if (startX + tileW > -10) {
@@ -7097,8 +7251,36 @@ class Game {
             ctx.restore();
         }
 
-        // Drifting dust motes / confetti / cyber sparks
+        // Drifting dust motes / confetti / cyber sparks / golden autumn maple leaves
         ctx.save();
+        if (style === 'autumn') {
+            const leafCols = ['#e67e22', '#f39c12', '#d35400', '#e74c3c', '#ffd32a'];
+            for (let i = 0; i < this.ambientParticles.length; i++) {
+                const p = this.ambientParticles[i];
+                p.x = (p.x - (Math.abs(p.speedX) * 2.6 + 0.0016) + 1) % 1;
+                p.y = (p.y + Math.abs(p.speedY) * 1.4 + 0.0012) % 0.92;
+                const px = p.x * canvas.width;
+                const py = p.y * canvas.height;
+                const rot = this.animClock * (1.8 + (i % 4) * 0.55) + p.phase;
+                const sz = 5 + (i % 5) * 2.1;
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(rot);
+                ctx.globalAlpha = 0.72 + 0.25 * Math.sin(this.animClock * 3 + p.phase);
+                ctx.fillStyle = leafCols[i % leafCols.length];
+                ctx.beginPath();
+                ctx.moveTo(0, -sz);
+                ctx.quadraticCurveTo(sz * 0.95, -sz * 0.2, 0, sz);
+                ctx.quadraticCurveTo(-sz * 0.95, -sz * 0.2, 0, -sz);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(40, 14, 0, 0.45)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+            }
+            ctx.restore();
+            return;
+        }
         for (const p of this.ambientParticles) {
             p.x = (p.x + p.speedX + 1) % 1;
             p.y = (p.y + p.speedY + 0.78) % 0.78;
@@ -7385,7 +7567,9 @@ class Game {
         const isStudent = bossEntity.type === 'gibb_student';
         const isSahur = bossEntity.type === 'tung_sahur';
         const isDrone = bossEntity.type === 'drone_tuktuk';
-        const isAdam = !isStudent && !isSahur && !isDrone && (bossEntity.name.includes("Adam") || bossEntity.type === 'adam' || bossEntity.type === 'adam_miniboss' || bossEntity.isDummy);
+        const isMarioFly = bossEntity.type === 'mario_fly';
+        const isMario = bossEntity.type === 'mario';
+        const isAdam = !isStudent && !isSahur && !isDrone && !isMario && !isMarioFly && (bossEntity.name.includes("Adam") || bossEntity.type === 'adam' || bossEntity.type === 'adam_miniboss' || bossEntity.isDummy);
         const isTukTuk = this.isTukTukType(bossEntity.type);
         const ai = bossEntity.ai;
         const telegraphing = !!(ai && ai.telegraph);
@@ -7394,7 +7578,7 @@ class Game {
         const footX = bossEntity.x + bossEntity.w / 2;
         const footY = bossEntity.y + bossEntity.h;
 
-        // Shadow (skip floor ellipse on flying Cyber Drone MK-III; draw hovering jet glow instead)
+        // Shadow (aerial bosses get hovering thruster glow + subtle floor shadow)
         if (isDrone) {
             ctx.save();
             const pulse = 0.8 + Math.sin(this.animClock * 18) * 0.2;
@@ -7407,6 +7591,26 @@ class Game {
             ctx.beginPath();
             ctx.arc(footX, cy, bossEntity.w * 0.58 * pulse, 0, Math.PI * 2);
             ctx.fill();
+            ctx.restore();
+        } else if (isMarioFly) {
+            ctx.save();
+            const pulse = 0.82 + Math.sin(this.animClock * 20) * 0.18;
+            const cy = footY - bossEntity.h * 0.16;
+            const mGrad = ctx.createRadialGradient(footX, cy, 10, footX, cy, bossEntity.w * 0.68 * pulse);
+            mGrad.addColorStop(0, 'rgba(255, 211, 42, 0.62)');
+            mGrad.addColorStop(0.48, 'rgba(230, 126, 34, 0.34)');
+            mGrad.addColorStop(1, 'rgba(230, 126, 34, 0)');
+            ctx.fillStyle = mGrad;
+            ctx.beginPath();
+            ctx.arc(footX, cy, bossEntity.w * 0.68 * pulse, 0, Math.PI * 2);
+            ctx.fill();
+            if (!(this.level && this.level.mode === 'rocket_flight')) {
+                const altRatio = Math.max(0.32, 1 - Math.max(0, this.player.groundY - footY) / 360);
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+                ctx.beginPath();
+                ctx.ellipse(footX, this.player.groundY + 4, bossEntity.w * 0.45 * altRatio, 8 * altRatio, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
             ctx.restore();
         } else {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
@@ -7424,6 +7628,24 @@ class Game {
             const hover = Math.sin(this.animClock * 4.2);
             sy = 1.0 + 0.025 * Math.sin(this.animClock * 12);
             tilt = hover * 0.045;
+        } else if (isMarioFly) {
+            const attacking = bossEntity.attackAnimTimer > 0 || telegraphing || !!(ai && ai.charge);
+            spriteKey = attacking ? 'mario_fly_attack' : 'mario_fly_idle';
+            const hover = Math.sin(this.animClock * 5.2);
+            sy = 1.0 + 0.028 * Math.sin(this.animClock * 14);
+            tilt = attacking ? (bossEntity.facing * 0.06) : (hover * 0.05);
+        } else if (isMario) {
+            if (bossEntity.attackAnimTimer > 0) {
+                spriteKey = 'mario_attack';
+                sx = 1.04;
+            } else if (telegraphing || bossEntity.banterAnimTimer > 0) {
+                spriteKey = 'mario_windup';
+                sx = 1.03;
+            } else {
+                const stride = Math.sin(this.animClock * 10.5);
+                spriteKey = stride > -0.15 ? 'mario_walk' : 'mario_idle';
+                sy = 1.0 + 0.025 * Math.abs(stride);
+            }
         } else if (isSahur) {
             if (bossEntity.attackAnimTimer > 0 || telegraphing || !!(ai && ai.charge)) {
                 spriteKey = 'sahur_attack';
@@ -7550,6 +7772,9 @@ class Game {
             case 'server_stack': return 'server_stack';
             case 'clock': return 'item_clock';
             case 'fire_pizza': return 'fire_pizza';
+            case 'leaf_pile': return 'leaf_pile';
+            case 'autumn_pumpkin': return 'autumn_pumpkin';
+            case 'leaf_vortex': return 'leaf_vortex';
             default: return 'traffic_cone';
         }
     }
@@ -7780,26 +8005,29 @@ class Game {
         const gy = this.player.groundY;
         const footX = ch.x + ch.w * 0.5;
         const shakeY = Math.sin(this.animClock * 28) * 2.2;
-        const img = images.tuktuk_rage || images.tuktuk_idle;
+        const isMarioChaser = this.level && this.level.chaserType === 'mario';
+        const img = isMarioChaser
+            ? ((ch.warnTimer > 0 ? images.mario_attack : (Math.sin(this.animClock * 14) > 0 ? images.mario_walk : images.mario_idle)) || images.mario_idle)
+            : (images.tuktuk_rage || images.tuktuk_idle);
 
         ctx.save();
-        // Danger engine glow
+        // Danger engine / blower glow
         const glowGrad = ctx.createRadialGradient(footX, gy - ch.h * 0.4, 10, footX, gy - ch.h * 0.4, ch.h * 0.85);
-        glowGrad.addColorStop(0, 'rgba(255, 71, 87, 0.38)');
-        glowGrad.addColorStop(1, 'rgba(255, 71, 87, 0)');
+        glowGrad.addColorStop(0, isMarioChaser ? 'rgba(243, 156, 18, 0.42)' : 'rgba(255, 71, 87, 0.38)');
+        glowGrad.addColorStop(1, isMarioChaser ? 'rgba(243, 156, 18, 0)' : 'rgba(255, 71, 87, 0)');
         ctx.fillStyle = glowGrad;
         ctx.beginPath();
         ctx.arc(footX, gy - ch.h * 0.4, ch.h * 0.85, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
-        // TukTuk sprite faces left natively -> -1 flips it right to chase player
-        this.drawCharacterSprite(img, footX, gy + shakeY, ch.h, -1, 0, 1.0, 1.0, -0.04);
+        // Chaser sprites face left natively -> -1 flips them right to chase player
+        this.drawCharacterSprite(img, footX, gy + shakeY, ch.h, -1, 0, 1.0, 1.0, isMarioChaser ? 0.04 : -0.04);
 
         if (ch.warnTimer > 0) {
-            this.drawNamePill('⚠️ FEUER-SCHUSS!', footX + 18, gy - ch.h - 14, '#ff4757');
+            this.drawNamePill(isMarioChaser ? '🌪️ LAUB-SCHUSS!' : '⚠️ FEUER-SCHUSS!', footX + 18, gy - ch.h - 14, isMarioChaser ? '#f39c12' : '#ff4757');
         } else {
-            this.drawNamePill('🛺 LAUF WEITER!', footX, gy - ch.h - 12, '#ffa502');
+            this.drawNamePill(isMarioChaser ? '🍂 MARIO JAGT DICH!' : '🛺 LAUF WEITER!', footX, gy - ch.h - 12, '#ffa502');
         }
     }
 
@@ -7931,11 +8159,13 @@ class Game {
                     ? images.item_coffee
                     : col.type === 'energy_drink'
                         ? images.item_energy
-                        : col.type === 'diploma_shard'
-                            ? images.item_diplom
-                            : col.type === 'jeton'
-                                ? images.item_jeton
-                                : (col.type === 'item_melon' ? images.item_melon : images.item_gesetz);
+                        : col.type === 'item_autumn_leaf'
+                            ? images.item_autumn_leaf
+                            : col.type === 'diploma_shard'
+                                ? images.item_diplom
+                                : col.type === 'jeton'
+                                    ? images.item_jeton
+                                    : (col.type === 'item_melon' ? images.item_melon : images.item_gesetz);
 
                 if (img && img.complete && img.naturalWidth > 0) {
                     ctx.drawImage(img, screenX, floatY, col.w, col.h);
@@ -8034,6 +8264,7 @@ class Game {
     drawRocketHazards() {
         if (!this.rocketHazards || this.rocketHazards.length === 0) return;
 
+        const isAutumnSky = this.level && (this.level.bgType === 'autumn_sky' || this.level.chapter === 4);
         for (const h of this.rocketHazards) {
             if (h.x < -120 || h.x > canvas.width + 120) continue;
             const cx = h.x + h.w * 0.5;
@@ -8043,8 +8274,8 @@ class Game {
             if (h.kind === 'fire_pizza') {
                 const pulse = 0.85 + 0.15 * Math.sin(this.animClock * 16 + (h.phase || 0));
                 const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, h.w * 0.82 * pulse);
-                glow.addColorStop(0, 'rgba(255, 165, 2, 0.58)');
-                glow.addColorStop(0.55, 'rgba(255, 71, 87, 0.36)');
+                glow.addColorStop(0, isAutumnSky ? 'rgba(243, 156, 18, 0.58)' : 'rgba(255, 165, 2, 0.58)');
+                glow.addColorStop(0.55, isAutumnSky ? 'rgba(230, 126, 34, 0.36)' : 'rgba(255, 71, 87, 0.36)');
                 glow.addColorStop(1, 'rgba(255, 71, 87, 0)');
                 ctx.fillStyle = glow;
                 ctx.beginPath();
@@ -8053,7 +8284,7 @@ class Game {
 
                 ctx.translate(cx, cy);
                 ctx.rotate(h.rot || 0);
-                const img = images.fire_pizza;
+                const img = isAutumnSky ? images.leaf_vortex : images.fire_pizza;
                 if (img && img.complete && img.naturalWidth > 0) {
                     ctx.drawImage(img, -h.w * 0.5, -h.h * 0.5, h.w, h.h);
                 } else {
@@ -8061,6 +8292,24 @@ class Game {
                     ctx.beginPath();
                     ctx.arc(0, 0, h.w * 0.45, 0, Math.PI * 2);
                     ctx.fill();
+                }
+            } else if (isAutumnSky) {
+                // Swirling flying Autumn Pumpkin hazard in Chapter 4 sky levels
+                const pulse = 0.85 + 0.15 * Math.sin(this.animClock * 14 + (h.phase || 0));
+                const aGlow = ctx.createRadialGradient(cx, cy, 6, cx, cy, h.w * 0.72 * pulse);
+                aGlow.addColorStop(0, 'rgba(255, 211, 42, 0.48)');
+                aGlow.addColorStop(0.6, 'rgba(230, 126, 34, 0.24)');
+                aGlow.addColorStop(1, 'rgba(230, 126, 34, 0)');
+                ctx.fillStyle = aGlow;
+                ctx.beginPath();
+                ctx.arc(cx, cy, h.w * 0.72 * pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.translate(cx, cy);
+                ctx.rotate(Math.sin(this.animClock * 6 + (h.phase || 0)) * 0.28);
+                const img = images.autumn_pumpkin || images.leaf_vortex;
+                if (img && img.complete && img.naturalWidth > 0) {
+                    ctx.drawImage(img, -h.w * 0.48, -h.h * 0.48, h.w * 0.96, h.h * 0.96);
                 }
             } else {
                 // Mini Cyber Drone TukTuk flying left toward player

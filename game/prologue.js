@@ -97,6 +97,19 @@ const PROLOGUE_CAST = {
             walk: 'drone_tuktuk',
             talk: 'drone_tuktuk'
         }
+    },
+    mario: {
+        name: 'MARIO (HERBST-BOSS)',
+        color: '#e67e22',
+        avatar: 'mario_avatar',
+        sprites: {
+            idle: 'mario_idle',
+            walk: 'mario_walk',
+            talk: 'mario_windup',
+            attack: 'mario_attack',
+            fly: 'mario_fly_idle',
+            fly_attack: 'mario_fly_attack'
+        }
     }
 };
 
@@ -452,7 +465,106 @@ const CHAPTER_PROLOGUES = {
     },
 
     4: {
-        badge: 'KAPITEL 4 • ALPEN-SKILAGER MIT HERR ADAM',
+        badge: "KAPITEL 4 • HERBSTSTURM & MARIO'S MEGA-BLÄSER",
+        subtitle: 'GIBB BERN IM HERBST • LAUBBLÄSER-STURM & DUAL-BLÄSER FLUGMODUS',
+        bgKey: 'bg_autumn_gibb',
+        sceneType: 'autumn',
+        music: 'assets/music/Rewrite_The_Sky.mp3',
+        initialActors: {
+            mario: { x: 0.68, pose: 'idle', facing: 1, visible: true, scale: 1.05 },
+            adam: { x: 0.84, pose: 'idle', facing: 1, visible: true, scale: 0.96 },
+            thenerean: { x: 0.24, pose: 'idle', facing: 1, visible: true, scale: 1.04 }
+        },
+        beats: [
+            {
+                duration: 4.5,
+                windStrength: 0.4,
+                speaker: 'MARIO',
+                speakerKey: 'mario',
+                clip: 'mario_willkommen_zrugg',
+                bubble: 'Willkomme zrugg, Thenereaner!',
+                text: 'Goldener Herbst auf dem GIBB-Vorplatz in Bern! Zwischen riesigen Laubhaufen und Kürbissen wartet Mario bereits mit einem gewaltigen Laubbläser auf dem Rücken.',
+                actors: {
+                    thenerean: { x: 0.28, pose: 'walk', facing: 1, visible: true },
+                    mario: { x: 0.66, pose: 'talk', facing: 1, visible: true },
+                    adam: { x: 0.84, pose: 'idle', facing: 1, visible: true }
+                }
+            },
+            {
+                duration: 5.0,
+                windStrength: 0.8,
+                speaker: 'MARIO',
+                speakerKey: 'mario',
+                clip: 'mario_absolut_mega_blaeser',
+                bubble: 'Das isch mi absolut Mega-Bläser!',
+                text: 'Mario reisst stolz den Gashebel auf: „Hüt zeige dir d’absoluti Chraft vo mim absolute Mega-Bläser!“ Ein goldener Herbststurm fegt über den Schulhof!',
+                actors: {
+                    thenerean: { x: 0.32, pose: 'idle', facing: 1, visible: true },
+                    mario: { x: 0.62, pose: 'talk', facing: 1, visible: true },
+                    adam: { x: 0.83, pose: 'idle', facing: 1, visible: true }
+                }
+            },
+            {
+                duration: 4.6,
+                windStrength: 1.3,
+                speaker: 'MARIO',
+                speakerKey: 'mario',
+                clip: 'mario_blaset_straight_away',
+                bubble: 'Mir blaset straight away!',
+                text: 'ROOOAAAR! Mario feuert eine volle Laub-Wirbel-Salve quer über den Platz: „Mir blaset straight away! Das isch Schwiizer Super-Technik!“',
+                actors: {
+                    thenerean: { x: 0.29, pose: 'duck', facing: 1, visible: true },
+                    mario: { x: 0.60, pose: 'attack', facing: 1, visible: true },
+                    adam: { x: 0.82, pose: 'talk', facing: 1, visible: true }
+                }
+            },
+            {
+                duration: 4.6,
+                windStrength: 1.0,
+                speaker: 'THENEREAN',
+                speakerKey: 'thenerean',
+                clip: 'thenerean_komplett_verrueckt',
+                bubble: 'Ihr sind all komplett verrückt!!',
+                text: 'Thenerean stemmt sich gegen den Orkan: „Ihr sind all komplett verrückt!! Jetzt muss ich mich schon gegen einen Laubbläser-Boss durchkämpfen?!“',
+                actors: {
+                    thenerean: { x: 0.34, pose: 'talk', facing: 1, visible: true },
+                    mario: { x: 0.62, pose: 'idle', facing: 1, visible: true },
+                    adam: { x: 0.82, pose: 'idle', facing: 1, visible: true }
+                }
+            },
+            {
+                duration: 5.0,
+                windStrength: 1.6,
+                speaker: 'MARIO',
+                speakerKey: 'mario',
+                clip: 'mario_flueg_id_luft',
+                bubble: 'Mit 2 Laubbläsern direkt id Luft!',
+                text: 'Mario schnallt sich einen ZWEITEN Laubbläser um und hebt wie mit einem Jetpack vom Boden ab: „Schau mal da, Tarunan! Mit dem Bläser flüg ich direkt id Luft!“',
+                actors: {
+                    thenerean: { x: 0.34, pose: 'jump', facing: 1, visible: true },
+                    mario: { x: 0.62, pose: 'fly', facing: 1, visible: true },
+                    adam: { x: 0.82, pose: 'talk', facing: 1, visible: true }
+                }
+            },
+            {
+                duration: 4.8,
+                windStrength: 1.8,
+                speaker: 'MARIO',
+                speakerKey: 'mario',
+                clip: 'mario_vollgas_buehni',
+                bubble: "Vollgas gäh! D'Welt isch öisi Bühni!",
+                text: 'Hoch über den goldenen Baumkronen zündet Mario beide Laubbläser auf Maximum: „Vollgas gäh! D’Welt isch öisi Bühni — Let’s-a go, Full Power!“',
+                actors: {
+                    thenerean: { x: 0.36, pose: 'talk', facing: 1, visible: true },
+                    mario: { x: 0.60, pose: 'fly_attack', facing: 1, visible: true },
+                    adam: { x: 0.82, pose: 'throw', facing: 1, visible: true }
+                }
+            }
+        ]
+    },
+
+    5: {
+        badge: 'KAPITEL 5 • ALPEN-SKILAGER MIT HERR ADAM',
         subtitle: 'BERNER OBERLAND 2850m • FRISBEE-PISTE, SLALOM, SKILIFT & RIESEN-SCHANZE',
         bgKey: 'bg_ski_alps',
         sceneType: 'ski_alps',
@@ -862,6 +974,8 @@ const Prologue = {
             this.renderRocketStage(W, H, groundY, beat);
         } else if (script.sceneType === 'orbit') {
             this.renderOrbitStage(W, H, groundY, beat);
+        } else if (script.sceneType === 'autumn') {
+            this.renderAutumnStage(W, H, groundY, beat);
         } else if (script.sceneType === 'ski_alps') {
             this.renderSkiAlpsStage(W, H, groundY, beat);
         }
@@ -1422,6 +1536,59 @@ const Prologue = {
         ctx.restore();
     },
 
+    renderAutumnStage(W, H, groundY, beat) {
+        const shade = ctx.createLinearGradient(0, 0, 0, H);
+        shade.addColorStop(0, 'rgba(30, 14, 4, 0.24)');
+        shade.addColorStop(0.65, 'rgba(30, 14, 4, 0.06)');
+        shade.addColorStop(1, 'rgba(12, 8, 4, 0.68)');
+        ctx.fillStyle = shade;
+        ctx.fillRect(0, 0, W, H);
+
+        // Autumn courtyard leaf piles & pumpkins
+        if (images.leaf_pile && images.leaf_pile.complete) {
+            ctx.drawImage(images.leaf_pile, W * 0.06, groundY - 56, 96, 68);
+            ctx.drawImage(images.leaf_pile, W * 0.46, groundY - 50, 86, 60);
+        }
+        if (images.autumn_pumpkin && images.autumn_pumpkin.complete) {
+            ctx.drawImage(images.autumn_pumpkin, W * 0.15, groundY - 46, 52, 52);
+            ctx.drawImage(images.autumn_pumpkin, W * 0.89, groundY - 48, 54, 54);
+        }
+
+        // Swirling autumn maple leaves & golden wind streaks
+        const wind = beat.windStrength || 0.8;
+        const colors = ['#e67e22', '#f39c12', '#d35400', '#e74c3c', '#ffd32a'];
+        ctx.save();
+        for (let i = 0; i < this.snowflakes.length; i++) {
+            const s = this.snowflakes[i];
+            const lx = ((1 - ((this.clock * 0.22 * wind + s.x) % 1)) * W);
+            const ly = ((s.y + Math.sin(this.clock * 2.5 + i) * 0.05) % 0.86) * H;
+            const sz = 5 + (i % 4) * 2.2;
+            ctx.save();
+            ctx.translate(lx, ly);
+            ctx.rotate(this.clock * (2.2 + (i % 3)) + s.phase);
+            ctx.fillStyle = colors[i % colors.length];
+            ctx.beginPath();
+            ctx.moveTo(0, -sz);
+            ctx.quadraticCurveTo(sz, 0, 0, sz);
+            ctx.quadraticCurveTo(-sz, 0, 0, -sz);
+            ctx.fill();
+            ctx.restore();
+        }
+        if (wind >= 1.2) {
+            ctx.strokeStyle = 'rgba(255, 211, 42, 0.35)';
+            ctx.lineWidth = 3;
+            for (let k = 0; k < 5; k++) {
+                const wy = groundY - 50 - k * 34 + Math.sin(this.clock * 6 + k) * 10;
+                const wx = W * 0.58 - ((this.clock * 380 + k * 130) % (W * 0.36));
+                ctx.beginPath();
+                ctx.moveTo(wx, wy);
+                ctx.lineTo(wx - 68, wy);
+                ctx.stroke();
+            }
+        }
+        ctx.restore();
+    },
+
     drawActor(key, actor, W, H, groundY, isSpeaking) {
         if (!actor || !actor.visible) return;
         const meta = PROLOGUE_CAST[key];
@@ -1440,7 +1607,9 @@ const Prologue = {
 
         const cx = actor.x * W;
         const bob = actor.moving ? Math.abs(Math.sin(this.clock * 12)) * 9 : Math.sin(this.clock * 3 + cx) * 2.5;
-        const jumpLift = (this.chapter === 4 && key === 'thenerean' && this.frisbeeProp === 'board') ? 14 : 0;
+        const isFlyingPose = actor.pose === 'fly' || actor.pose === 'fly_attack';
+        const flyLift = isFlyingPose ? (115 + Math.sin(this.clock * 4.5) * 14) : 0;
+        const jumpLift = (this.chapter === 5 && key === 'thenerean' && this.frisbeeProp === 'board') ? 14 : flyLift;
         const footY = groundY + 4 - bob - jumpLift;
 
         ctx.save();

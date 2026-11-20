@@ -49,7 +49,8 @@ const ACHIEVEMENTS = [
     { id: 'chapter1',   icon: '📖', name: 'Bern überlebt',         desc: 'Schliesse alle 10 Levels von Kapitel 1 ab',     reward: 90, test: (s, g) => g.countCleared(1, 10) >= 10 },
     { id: 'chapter2',   icon: '🚀', name: 'Melonen-Pilot',         desc: 'Schliesse alle 10 Levels von Kapitel 2 ab',     reward: 120, test: (s, g) => g.countCleared(11, 20) >= 10 },
     { id: 'chapter3',   icon: '🏆', name: 'EFZ in der Tasche',     desc: 'Schliesse alle 10 Levels von Kapitel 3 ab',     reward: 180, test: (s, g) => g.countCleared(21, 30) >= 10 },
-    { id: 'chapter4',   icon: '🎿', name: 'Pistenkönig',           desc: 'Schliesse alle 10 Levels von Kapitel 4 ab',     reward: 200, test: (s, g) => g.countCleared(31, 40) >= 10 },
+    { id: 'chapter4',   icon: '🍂', name: 'Herbst-Bezwinger',      desc: 'Schliesse alle 10 Levels von Kapitel 4 (Mario) ab', reward: 200, test: (s, g) => g.countCleared(31, 40) >= 10 },
+    { id: 'chapter5',   icon: '🎿', name: 'Pistenkönig',           desc: 'Schliesse alle 10 Levels von Kapitel 5 (Winter) ab', reward: 220, test: (s, g) => g.countCleared(41, 50) >= 10 },
     { id: 'grade6',     icon: '💯', name: 'Bestnote 6.0',          desc: 'Beende ein Level mit Note 6.0',                 reward: 60, test: (s) => s.grade6 >= 1 },
     { id: 'combo20',    icon: '🔥', name: 'Kombo-Lehrling',        desc: 'Erreiche eine 20er-Kombo',                      reward: 50,  test: (s) => s.bestCombo >= 20 },
     { id: 'combo50',    icon: '🌋', name: 'Kombo-Meister',         desc: 'Erreiche eine 50er-Kombo',                      reward: 120, test: (s) => s.bestCombo >= 50 },
@@ -79,10 +80,11 @@ const DEFAULT_MODS = {
     multiShot: 0, dashCd: 40, maxAirJumps: 1, dashDamage: 0
 };
 
-const ENDLESS_ARENAS = ['gym_turnhalle', 'abu_room', 'mensa_kiosk', 'kloten_fire', 'cyber_bunker', 'castle_alps', 'exam_auditorium'];
+const ENDLESS_ARENAS = ['gym_turnhalle', 'abu_room', 'mensa_kiosk', 'kloten_fire', 'cyber_bunker', 'castle_alps', 'autumn_gibb', 'autumn_park', 'exam_auditorium'];
 const ENDLESS_BOSSES = [
     { name: 'Monika Schneider (Nachsitz-Aufsicht)', type: 'monika',          hp: 500, avatar: 'assets/sprites/monika_avatar.png' },
     { name: 'Herr Adam (Straf-Training)',           type: 'adam',            hp: 540, avatar: 'assets/sprites/adam_avatar.png' },
+    { name: 'Mario (Mega-Bläser)',                  type: 'mario',           hp: 620, avatar: 'assets/sprites/mario_avatar.png' },
     { name: 'Tung Tung Tung Sahur',                 type: 'tung_sahur',      hp: 580, avatar: 'assets/sprites/sahur_avatar.png' },
     { name: 'TukTuk MK-I',                          type: 'tuktuk_gpu',      hp: 620, avatar: 'assets/sprites/tuktuk_avatar.png' },
     { name: 'Dual-GPU TukTuk MK-II',                type: 'tuktuk_dual_gpu', hp: 700, avatar: 'assets/sprites/tuktuk_dual_avatar.png' }

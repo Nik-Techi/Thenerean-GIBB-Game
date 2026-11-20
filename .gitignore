@@ -3,6 +3,11 @@ temp_*.wav
 *.pyc
 __pycache__/
 thenerean_save.json
+build/
+dist/
+
+# Compiled Windows executable (>100 MB, distributed via GitHub Releases)
+Thenerean_Selvabankumar.exe
 
 # Large raw video assets (optional - uncomment if you only want the ready-to-play game repository)
 # Videos/

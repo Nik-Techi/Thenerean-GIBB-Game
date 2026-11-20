@@ -2799,7 +2799,7 @@ body.touch-active #control-hint-pill {
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: clamp(28px, 6vw, 130px);
+    gap: clamp(18px, 3.6vw, 72px);
     width: 100%;
 }
 
@@ -3971,8 +3971,8 @@ body.touch-active #control-hint-pill {
 
 .chapter-cards-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(10px, 1.3vw, 20px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(8px, 1.0vw, 16px);
     margin-top: 6px;
 }
 
@@ -4029,12 +4029,12 @@ body.touch-active #control-hint-pill {
 
 .chapter-num-badge {
     position: absolute;
-    top: 12px;
-    left: 12px;
-    font-size: clamp(10px, 0.85vw, 12px);
+    top: 10px;
+    left: 8px;
+    font-size: clamp(9px, 0.72vw, 11px);
     font-weight: 900;
-    letter-spacing: 0.8px;
-    padding: 5px 12px;
+    letter-spacing: 0.5px;
+    padding: 4px 9px;
     border-radius: 999px;
     background: rgba(8, 12, 22, 0.88);
     color: var(--chap-accent, #ffd32a);
@@ -4043,11 +4043,11 @@ body.touch-active #control-hint-pill {
 
 .chapter-clear-badge {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    font-size: clamp(10.5px, 0.88vw, 12.5px);
+    top: 10px;
+    right: 8px;
+    font-size: clamp(9px, 0.75vw, 11px);
     font-weight: 900;
-    padding: 5px 11px;
+    padding: 4px 8px;
     border-radius: 999px;
     background: rgba(8, 12, 22, 0.90);
     color: #e2e8f0;
@@ -4434,7 +4434,7 @@ body.touch-active #control-hint-pill {
     .lvl-header-right .btn,
     .lvl-header-right .btn.btn-sm { padding: 5px 9px; font-size: 10px; white-space: nowrap; }
     .lvl-header-right .btn.btn-reset-subtle { padding: 4px 8px; font-size: 9.5px; }
-    .chapter-cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .chapter-cards-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     .chapter-thumb-wrap { height: 78px; }
     .chapter-num-badge, .chapter-clear-badge { font-size: 8.5px; padding: 2px 6px; top: 6px; }
     .chapter-num-badge { left: 6px; }

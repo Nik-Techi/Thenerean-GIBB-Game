@@ -165,7 +165,18 @@ class SoundManager {
             thenerean_will_freunde: 'assets/audio/thenerean_will_freunde.mp3',
             thenerean_wo_bleibt_bus: 'assets/audio/thenerean_wo_bleibt_bus.mp3',
             thenerean_zurueck_erde: 'assets/audio/thenerean_zurueck_erde.mp3',
-            tuktuk_melone_sinn: 'assets/audio/tuktuk_melone_sinn.mp3'
+            tuktuk_melone_sinn: 'assets/audio/tuktuk_melone_sinn.mp3',
+
+            // Kapitel 4 Herbst: Mario & der Absolute Mega-Bläser (9 extrahierte Original-Clips)
+            mario_willkommen_zrugg: 'assets/audio/mario_willkommen_zrugg.mp3',
+            mario_absolut_mega_blaeser: 'assets/audio/mario_absolut_mega_blaeser.mp3',
+            mario_blaset_straight_away: 'assets/audio/mario_blaset_straight_away.mp3',
+            mario_lets_go_full_power: 'assets/audio/mario_lets_go_full_power.mp3',
+            mario_schau_mal_da: 'assets/audio/mario_schau_mal_da.mp3',
+            mario_flueg_id_luft: 'assets/audio/mario_flueg_id_luft.mp3',
+            mario_schwiizer_super_technik: 'assets/audio/mario_schwiizer_super_technik.mp3',
+            mario_vollgas_buehni: 'assets/audio/mario_vollgas_buehni.mp3',
+            mario_ultimate_power: 'assets/audio/mario_ultimate_power.mp3'
         };
 
         // Preload unique Audio buffers into browser cache
@@ -788,6 +799,48 @@ class SoundManager {
                 }
             }
         }, stepMs);
+    }
+
+    playLeafBlower(power = 1.0) {
+        if (!this.enabled) return;
+        this.initWebAudio();
+        if (!this.ctx) return;
+        try {
+            const now = this.ctx.currentTime;
+            const dur = 0.28 + 0.14 * power;
+            const bufSize = Math.floor(this.ctx.sampleRate * dur);
+            const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < bufSize; i++) ch[i] = (Math.random() * 2 - 1) * 0.65;
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buf;
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(340, now);
+            filter.frequency.exponentialRampToValueAtTime(1150 * power, now + dur * 0.45);
+            filter.frequency.exponentialRampToValueAtTime(420, now + dur);
+            filter.Q.value = 1.8;
+            const gain = this.ctx.createGain();
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.18 * Math.min(1.4, power), now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.004, now + dur);
+            noise.connect(filter).connect(gain).connect(this.ctx.destination);
+            noise.start(now);
+            noise.stop(now + dur);
+
+            // Subtle motor buzz undertone
+            const osc = this.ctx.createOscillator();
+            const og = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(92, now);
+            osc.frequency.exponentialRampToValueAtTime(165 * power, now + dur * 0.45);
+            osc.frequency.exponentialRampToValueAtTime(100, now + dur);
+            og.gain.setValueAtTime(0.05, now);
+            og.gain.exponentialRampToValueAtTime(0.002, now + dur);
+            osc.connect(og).connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + dur);
+        } catch (e) {}
     }
 
     playMusicForLevel(levelNum) {

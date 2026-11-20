@@ -76,6 +76,8 @@ const TRAINING_OPPONENTS = [
     { key: 'student', icon: '🎒', label: 'GIBB Schüler', primary: { name: 'Average GIBB Schüler', type: 'gibb_student', hp: 320, avatar: 'assets/sprites/gibb_student_avatar.png' } },
     { key: 'monika', icon: '📢', label: 'Monika', primary: { name: 'Monika Schneider', type: 'monika', hp: 520, avatar: 'assets/sprites/monika_avatar.png' } },
     { key: 'adam', icon: '🥏', label: 'Herr Adam', primary: { name: 'Herr Adam', type: 'adam', hp: 560, avatar: 'assets/sprites/adam_avatar.png' } },
+    { key: 'mario', icon: '🍂', label: 'Mario (Bläser)', primary: { name: 'Mario (Mega-Bläser)', type: 'mario', hp: 620, avatar: 'assets/sprites/mario_avatar.png' } },
+    { key: 'mario_fly', icon: '🌪️', label: 'Mario (Flug)', primary: { name: 'Mario (Dual-Bläser Flug)', type: 'mario_fly', hp: 680, avatar: 'assets/sprites/mario_avatar.png' } },
     { key: 'sahur', icon: '🪵', label: 'Tung Sahur', primary: { name: 'Tung Tung Tung Sahur', type: 'tung_sahur', hp: 600, avatar: 'assets/sprites/sahur_avatar.png' } },
     { key: 'tuktuk', icon: '🛺', label: 'TukTuk MK-I', primary: { name: 'TukTuk MK-I', type: 'tuktuk_gpu', hp: 650, avatar: 'assets/sprites/tuktuk_avatar.png' } },
     { key: 'dual', icon: '🔥', label: 'Dual-GPU MK-II', primary: { name: 'Dual-GPU TukTuk MK-II', type: 'tuktuk_dual_gpu', hp: 760, avatar: 'assets/sprites/tuktuk_dual_avatar.png' } },
